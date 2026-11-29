@@ -1,6 +1,6 @@
 import React, { Suspense, useEffect } from 'react';
 import { Outlet, Link, useLocation, useSearchParams } from 'react-router-dom';
-import { Home, ShoppingBag, ListOrdered, Headphones, User, AlertTriangle } from 'lucide-react';
+import { Home, ShoppingBag, ListOrdered, Headphones, User, QrCode } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { useOrderStore } from '../store/useOrderStore';
@@ -65,34 +65,34 @@ const NavLinks: React.FC<{ badge?: number }> = ({ badge }) => {
   );
 };
 
+// Pelanggan tidak perlu tahu nama parameter URL: cukup arahkan untuk scan ulang QR.
 const MissingParamsPage: React.FC = () => (
   <div className="min-h-screen bg-background flex items-center justify-center p-6">
     <div className="text-center space-y-6 max-w-sm">
-      <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-yellow-100 dark:bg-yellow-900/30">
-        <AlertTriangle size={40} className="text-yellow-500" />
+      <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10">
+        <QrCode size={40} className="text-primary" />
       </div>
       <div>
-        <h1 className="text-2xl font-bold text-foreground">
-          Link Tidak Lengkap
-        </h1>
+        <h1 className="text-2xl font-bold text-foreground">Scan ulang QR di meja</h1>
         <p className="text-muted-foreground text-sm mt-2">
-          URL harus menyertakan parameter <code className="bg-muted px-1.5 py-0.5 rounded text-xs">?table=&store=</code>
-        </p>
-        <p className="text-muted-foreground text-xs mt-2">
-          Contoh: <code className="bg-muted px-1.5 py-0.5 rounded text-xs">/?table=5&store= outlet-1</code>
+          Link pesanan ini tidak lengkap, jadi kami belum tahu kamu duduk di meja mana.
         </p>
       </div>
-      <div className="bg-card rounded-2xl p-4 text-left text-sm space-y-2 border border-border">
-        <p className="font-medium text-foreground">Parameter yang diperlukan:</p>
-        <div className="flex items-center gap-2 text-muted-foreground">
-          <span className="font-mono text-xs bg-muted px-2 py-0.5 rounded">table</span>
-          Nomor meja pelanggan
-        </div>
-        <div className="flex items-center gap-2 text-muted-foreground">
-          <span className="font-mono text-xs bg-muted px-2 py-0.5 rounded">store</span>
-          ID toko / outlet
-        </div>
-      </div>
+      <ol className="bg-card rounded-2xl p-4 text-left text-sm space-y-3 border border-border">
+        {[
+          "Buka kamera HP kamu.",
+          "Arahkan ke kode QR yang ada di meja.",
+          "Ketuk link yang muncul, menu akan terbuka."
+        ].map((step, index) => (
+          <li key={step} className="flex items-start gap-3 text-foreground/80">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+              {index + 1}
+            </span>
+            {step}
+          </li>
+        ))}
+      </ol>
+      <p className="text-muted-foreground text-xs">Masih tidak bisa? Minta bantuan pelayan, ya.</p>
     </div>
   </div>
 );
@@ -147,7 +147,7 @@ const Layout: React.FC = () => {
     <div className="min-h-screen bg-background md:pb-0 transition-colors">
       {/* Desktop Header Nav */}
       <header className="hidden md:block bg-card/80 backdrop-blur-lg border-b border-border/50 sticky top-0 z-50">
-        <div className="container mx-auto max-w-2xl px-4 py-3 flex justify-between items-center">
+        <div className="container mx-auto max-w-2xl px-4 h-16 flex justify-between items-center">
           <Link to={buildHref('/', searchParams)} className="font-display font-bold text-xl text-primary">
             Bisa Makan
           </Link>
@@ -160,7 +160,7 @@ const Layout: React.FC = () => {
 
       {/* Mobile Header */}
       <header className="md:hidden bg-card/80 backdrop-blur-lg border-b border-border/50 sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-3 flex justify-between items-center">
+        <div className="container mx-auto px-4 h-14 flex justify-between items-center">
           <Link to={buildHref('/', searchParams)} className="font-display font-bold text-lg text-primary">
             Bisa Makan
           </Link>

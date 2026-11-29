@@ -9,15 +9,15 @@ const statusStyle: Record<string, { badge: string; label: string }> = {
   Pending: {
     badge:
       "bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400",
-    label: "Menunggu",
+    label: "Menunggu pelayan",
   },
   Approved: {
     badge: "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400",
-    label: "Disetujui",
+    label: "Pelayan menuju meja",
   },
   Rejected: {
     badge: "bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400",
-    label: "Ditolak",
+    label: "Tidak bisa dipenuhi",
   },
   Done: {
     badge:
@@ -73,6 +73,22 @@ const WaiterPage: React.FC = () => {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [storeId, tableId, reloadKey]);
+
+  // Selama ada permintaan yang belum selesai, status diperbarui sendiri tiap 10
+  // detik (dan saat tab dibuka lagi), jadi pelanggan tahu pelayan sudah menuju meja.
+  const hasOpenRequest = allRequests.some((req) => req.status === "Pending" || req.status === "Approved");
+  useEffect(() => {
+    if (!storeId || !hasOpenRequest) return;
+    const refresh = () => {
+      if (document.visibilityState === "visible") setReloadKey((key) => key + 1);
+    };
+    const timer = window.setInterval(refresh, 10_000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [storeId, hasOpenRequest]);
 
   return (
     <div className="space-y-6 pb-20">

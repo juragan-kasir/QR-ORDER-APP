@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { fetchCustomerMenu } from "../services/productService";
+import { ApiError } from "../services/apiClient";
 import type { Product } from "../types";
 import type { MenuCategoryUI } from "../services/productService";
 import { useFetchEffect } from "./useFetch";
@@ -9,14 +10,27 @@ interface UseProductsResult {
   categories: MenuCategoryUI[];
   loading: boolean;
   error: string | null;
+  /** Jenis galat untuk layar yang ramah pelanggan. */
+  errorKind: MenuErrorKind | null;
   refetch: () => void;
 }
+
+export type MenuErrorKind = "not_found" | "network" | "other";
+
+export const menuErrorKind = (err: unknown): MenuErrorKind => {
+  if (err instanceof ApiError) {
+    if (err.status === 404 || err.status === 400) return "not_found";
+    if (err.status === 0) return "network";
+  }
+  return "other";
+};
 
 export function useProducts(storeId: string | null): UseProductsResult {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<MenuCategoryUI[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [errorKind, setErrorKind] = useState<MenuErrorKind | null>(null);
 
   const { isPending, refetch } = useFetchEffect(async (cancelled) => {
     if (!storeId) {
@@ -27,6 +41,7 @@ export function useProducts(storeId: string | null): UseProductsResult {
     }
     setLoading(true);
     setError(null);
+    setErrorKind(null);
     try {
       const result = await fetchCustomerMenu(storeId);
       if (!cancelled()) {
@@ -34,11 +49,14 @@ export function useProducts(storeId: string | null): UseProductsResult {
         setCategories(result.categories);
       }
     } catch (err) {
-      if (!cancelled()) setError(err instanceof Error ? err.message : "Gagal memuat menu");
+      if (!cancelled()) {
+        setError(err instanceof Error ? err.message : "Gagal memuat menu");
+        setErrorKind(menuErrorKind(err));
+      }
     } finally {
       if (!cancelled()) setLoading(false);
     }
   }, [storeId]);
 
-  return { products, categories, loading: loading || isPending, error, refetch };
+  return { products, categories, loading: loading || isPending, error, errorKind, refetch };
 }
