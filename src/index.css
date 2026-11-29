@@ -18,6 +18,18 @@
   --color-secondary: #fff5ed;
   --color-accent: #ff4d00;
   --color-surface: #ffffff;
+  --color-background: #fff5ed;
+  --color-card: #ffffff;
+  --color-foreground: #2d2d2d;
+  --color-card-foreground: #2d2d2d;
+  --color-muted: #f3ece6;
+  --color-muted-foreground: #8a7f74;
+  --color-border: #ece3da;
+  --color-primary-foreground: #ffffff;
+  --color-accent-foreground: #ffffff;
+  --background: var(--color-background);
+  --card: var(--color-card);
+  --primary: var(--color-primary);
   --color-destructive: #dc2626;
 
   --font-sans: "Inter", "Inter Fallback", system-ui, -apple-system, sans-serif;
@@ -29,7 +41,7 @@
 
 :root {
   color-scheme: light;
-  background-color: var(--color-secondary);
+  background-color: var(--color-background);
   color: #2d2d2d;
 }
 
@@ -37,11 +49,18 @@
   --color-secondary: #111827;
   --color-surface: #1f2937;
   --color-destructive: #f87171;
+  --color-background: #111827;
+  --color-card: #1f2937;
+  --color-foreground: #f5f5f5;
+  --color-card-foreground: #f5f5f5;
+  --color-muted: #1f2937;
+  --color-muted-foreground: #9ca3af;
+  --color-border: #374151;
   color-scheme: dark;
 }
 
 .dark body {
-  background-color: var(--color-secondary);
+  background-color: var(--color-background);
   color: #f5f5f5;
 }
 
@@ -49,7 +68,7 @@ body {
   font-family: var(--font-sans);
   margin: 0;
   -webkit-tap-highlight-color: transparent;
-  background-color: var(--color-secondary);
+  background-color: var(--color-background);
 }
 
 h1,
@@ -61,7 +80,7 @@ h4 {
 }
 
 .glass-effect {
-  @apply bg-white/80 backdrop-blur-md border border-white/20;
+  @apply bg-card/80 backdrop-blur-md border border-border;
 }
 
 .dark .glass-effect {

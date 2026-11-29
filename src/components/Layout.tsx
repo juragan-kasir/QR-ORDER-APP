@@ -46,13 +46,13 @@ const NavLinks: React.FC<{ badge?: number }> = ({ badge }) => {
             className={`flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl transition-all ${
               isActive
                 ? 'text-primary bg-primary/10'
-                : 'text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             <div className="relative">
               <item.icon size={22} strokeWidth={isActive ? 2.5 : 2} />
               {item.path === '/cart' && badge && badge > 0 ? (
-                <span className="absolute -top-2 -right-2.5 bg-accent text-white text-[10px] font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center shadow-sm">
+                <span className="absolute -top-2 -right-2.5 bg-accent text-accent-foreground text-[10px] font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center shadow-sm">
                   {badge}
                 </span>
               ) : null}
@@ -66,30 +66,30 @@ const NavLinks: React.FC<{ badge?: number }> = ({ badge }) => {
 };
 
 const MissingParamsPage: React.FC = () => (
-  <div className="min-h-screen bg-secondary dark:bg-gray-900 flex items-center justify-center p-6">
+  <div className="min-h-screen bg-background flex items-center justify-center p-6">
     <div className="text-center space-y-6 max-w-sm">
       <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-yellow-100 dark:bg-yellow-900/30">
         <AlertTriangle size={40} className="text-yellow-500" />
       </div>
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+        <h1 className="text-2xl font-bold text-foreground">
           Link Tidak Lengkap
         </h1>
-        <p className="text-gray-500 dark:text-gray-400 text-sm mt-2">
-          URL harus menyertakan parameter <code className="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">?table=&store=</code>
+        <p className="text-muted-foreground text-sm mt-2">
+          URL harus menyertakan parameter <code className="bg-muted px-1.5 py-0.5 rounded text-xs">?table=&store=</code>
         </p>
-        <p className="text-gray-400 dark:text-gray-500 text-xs mt-2">
-          Contoh: <code className="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">/?table=5&store= outlet-1</code>
+        <p className="text-muted-foreground text-xs mt-2">
+          Contoh: <code className="bg-muted px-1.5 py-0.5 rounded text-xs">/?table=5&store= outlet-1</code>
         </p>
       </div>
-      <div className="bg-white dark:bg-gray-800 rounded-2xl p-4 text-left text-sm space-y-2 border border-gray-100 dark:border-gray-700">
-        <p className="font-medium text-gray-700 dark:text-gray-300">Parameter yang diperlukan:</p>
-        <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
-          <span className="font-mono text-xs bg-gray-100 dark:bg-gray-700 px-2 py-0.5 rounded">table</span>
+      <div className="bg-card rounded-2xl p-4 text-left text-sm space-y-2 border border-border">
+        <p className="font-medium text-foreground">Parameter yang diperlukan:</p>
+        <div className="flex items-center gap-2 text-muted-foreground">
+          <span className="font-mono text-xs bg-muted px-2 py-0.5 rounded">table</span>
           Nomor meja pelanggan
         </div>
-        <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
-          <span className="font-mono text-xs bg-gray-100 dark:bg-gray-700 px-2 py-0.5 rounded">store</span>
+        <div className="flex items-center gap-2 text-muted-foreground">
+          <span className="font-mono text-xs bg-muted px-2 py-0.5 rounded">store</span>
           ID toko / outlet
         </div>
       </div>
@@ -144,9 +144,9 @@ const Layout: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-secondary dark:bg-gray-900 md:pb-0 transition-colors">
+    <div className="min-h-screen bg-background md:pb-0 transition-colors">
       {/* Desktop Header Nav */}
-      <header className="hidden md:block bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg border-b border-gray-100 dark:border-gray-700/50 sticky top-0 z-50">
+      <header className="hidden md:block bg-card/80 backdrop-blur-lg border-b border-border/50 sticky top-0 z-50">
         <div className="container mx-auto max-w-2xl px-4 py-3 flex justify-between items-center">
           <Link to={buildHref('/', searchParams)} className="font-display font-bold text-xl text-primary">
             Bisa Makan
@@ -159,7 +159,7 @@ const Layout: React.FC = () => {
       </header>
 
       {/* Mobile Header */}
-      <header className="md:hidden bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg border-b border-gray-100 dark:border-gray-700/50 sticky top-0 z-50">
+      <header className="md:hidden bg-card/80 backdrop-blur-lg border-b border-border/50 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-3 flex justify-between items-center">
           <Link to={buildHref('/', searchParams)} className="font-display font-bold text-lg text-primary">
             Bisa Makan
@@ -167,9 +167,9 @@ const Layout: React.FC = () => {
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <Link to={buildHref('/cart', searchParams)} aria-label="Keranjang" className="relative p-2">
-              <ShoppingBag size={22} className="text-gray-700 dark:text-gray-300" />
+              <ShoppingBag size={22} className="text-foreground" />
               {totalItems > 0 ? (
-                <span className="absolute top-0.5 right-0.5 bg-accent text-white text-[10px] font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center shadow-sm">
+                <span className="absolute top-0.5 right-0.5 bg-accent text-accent-foreground text-[10px] font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center shadow-sm">
                   {totalItems}
                 </span>
               ) : null}
@@ -186,7 +186,7 @@ const Layout: React.FC = () => {
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-gray-800/90 backdrop-blur-lg border-t border-gray-100 dark:border-gray-700/50 px-2 py-2 flex justify-around items-center md:hidden z-50 safe-bottom">
+      <nav className="fixed bottom-0 left-0 right-0 bg-card/90 backdrop-blur-lg border-t border-border/50 px-2 py-2 flex justify-around items-center md:hidden z-50 safe-bottom">
         <NavLinks badge={totalItems} />
       </nav>
     </div>
