@@ -77,7 +77,7 @@ const CallWaiterButton: React.FC<CallWaiterButtonProps> = ({ orderId: orderIdPro
       setNotes('');
       setShowMenu(false);
       submitInFlight.current = false;
-      setTimeout(() => setLastRequest(null), 3000);
+      setTimeout(() => setLastRequest(null), 6000);
     } catch (err) {
       submitInFlight.current = false;
       setLastRequest(null);
@@ -96,7 +96,7 @@ const CallWaiterButton: React.FC<CallWaiterButtonProps> = ({ orderId: orderIdPro
     <div className="space-y-3">
       {lastRequest && (
         <div className="bg-green-500 text-white px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2 text-sm font-bold">
-          <span>✅</span> Permintaan "{lastRequest}" terkirim!
+          <span>✅</span> Permintaan "{lastRequest}" terkirim. Pelayan akan segera datang. Status bisa dilihat di menu Pelayan.
         </div>
       )}
       {requestError && (

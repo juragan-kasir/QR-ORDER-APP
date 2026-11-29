@@ -10,6 +10,7 @@ import { useTableLabel } from "../hooks/useTableLabel";
 import { bareTableDesignator } from "../utils/tableDisplay";
 import LengthCounter from "../components/LengthCounter";
 import { FIELD_LIMITS, limitBorder } from "../utils/fieldLimits";
+import { readRememberedName, rememberName } from "../utils/rememberedName";
 
 const CheckoutPage: React.FC = () => {
   const nameCounterId = useId();
@@ -34,7 +35,7 @@ const CheckoutPage: React.FC = () => {
   );
   const displayTable =
     bareTableDesignator(tableLabel) ?? (tableLabelLoading ? null : "-");
-  const [customerName, setCustomerName] = useState("");
+  const [customerName, setCustomerName] = useState(readRememberedName);
 
   if (items.length === 0) {
     return (
@@ -59,6 +60,7 @@ const CheckoutPage: React.FC = () => {
   }
 
   const handleSubmit = () => {
+    rememberName(customerName);
     const checkoutData = {
       tableNumber,
       customerName: customerName.trim() || undefined,
