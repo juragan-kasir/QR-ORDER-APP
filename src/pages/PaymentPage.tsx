@@ -110,13 +110,13 @@ const PaymentPage: React.FC = () => {
         <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-green-100 dark:bg-green-900/30 mb-2">
           <PartyPopper size={48} className="text-green-500" />
         </div>
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+        <h2 className="text-2xl font-bold text-foreground">
           Pesanan Berhasil!
         </h2>
         {/* DR-04: the order is placed but unpaid — settlement happens at the
             cashier. State this explicitly so the diner never believes the
             order tap collected payment. */}
-        <p className="text-gray-500 dark:text-gray-400">
+        <p className="text-muted-foreground">
           Pesananmu sedang diproses. Tunggu ya!
         </p>
         <p className="text-sm font-medium text-amber-700 dark:text-amber-400">
@@ -124,9 +124,9 @@ const PaymentPage: React.FC = () => {
         </p>
 
         {confirmedOrder && (
-          <div className="bg-white dark:bg-gray-800 rounded-3xl p-6 space-y-3 border border-gray-50 dark:border-gray-700/50 shadow-sm mx-auto max-w-sm text-left">
+          <div className="bg-card rounded-3xl p-6 space-y-3 border border-border shadow-sm mx-auto max-w-sm text-left">
             <div className="flex justify-between items-center">
-              <span className="text-gray-500 dark:text-gray-400 text-sm">
+              <span className="text-muted-foreground text-sm">
                 Nomor Pesanan
               </span>
               <span className="font-bold text-primary text-lg">
@@ -135,20 +135,20 @@ const PaymentPage: React.FC = () => {
             </div>
             {confirmedOrder.tableNumber && (
               <div className="flex justify-between items-center">
-                <span className="text-gray-500 dark:text-gray-400 text-sm">
+                <span className="text-muted-foreground text-sm">
                   Meja
                 </span>
-                <span className="font-medium text-gray-900 dark:text-gray-100">
+                <span className="font-medium text-foreground">
                   {bareTableDesignator(confirmedOrder.tableNumber) ?? confirmedOrder.tableNumber}
                 </span>
               </div>
             )}
             {config.storeName && (
               <div className="flex justify-between items-center">
-                <span className="text-gray-500 dark:text-gray-400 text-sm">
+                <span className="text-muted-foreground text-sm">
                   Restoran
                 </span>
-                <span className="font-medium text-gray-900 dark:text-gray-100">
+                <span className="font-medium text-foreground">
                   {config.storeName}
                 </span>
               </div>
@@ -157,7 +157,7 @@ const PaymentPage: React.FC = () => {
                 what the cashier will collect. */}
             {(confirmedOrder.discount ?? 0) > 0 && (
               <div className="flex justify-between items-center">
-                <span className="text-gray-500 dark:text-gray-400 text-sm">Diskon</span>
+                <span className="text-muted-foreground text-sm">Diskon</span>
                 <span className="font-medium text-green-600 dark:text-green-400">
                   −Rp{(confirmedOrder.discount ?? 0).toLocaleString()}
                 </span>
@@ -165,10 +165,10 @@ const PaymentPage: React.FC = () => {
             )}
             {Number.isFinite(confirmedOrder.total) && (
               <div className="flex justify-between items-center">
-                <span className="text-gray-500 dark:text-gray-400 text-sm">
+                <span className="text-muted-foreground text-sm">
                   Total Tagihan
                 </span>
-                <span className="font-bold text-gray-900 dark:text-gray-100">
+                <span className="font-bold text-foreground">
                   Rp{confirmedOrder.total.toLocaleString()}
                 </span>
               </div>
@@ -210,7 +210,7 @@ const PaymentPage: React.FC = () => {
               Pesan Lagi (tambah ke pesanan ini)
             </button>
           ) : (
-            <p className="text-gray-500 dark:text-gray-400 text-sm font-medium">
+            <p className="text-muted-foreground text-sm font-medium">
               Ingin tambah pesanan? Bayar pesanan ini di kasir dulu.
             </p>
           )}
@@ -223,7 +223,7 @@ const PaymentPage: React.FC = () => {
     return (
       <div className="text-center py-24">
         <p className="text-5xl mb-4">📋</p>
-        <p className="text-gray-500 dark:text-gray-400 font-medium">
+        <p className="text-muted-foreground font-medium">
           Tidak ada data pembayaran.
         </p>
         <button
@@ -438,11 +438,11 @@ const PaymentPage: React.FC = () => {
         <button
           onClick={() => navigate(-1)}
           aria-label="Kembali"
-          className="p-2 bg-white dark:bg-gray-800 rounded-full shadow-sm border border-gray-100 dark:border-gray-700 text-gray-700 dark:text-gray-300"
+          className="p-2 bg-card rounded-full shadow-sm border border-border text-foreground/80"
         >
           <ChevronLeft size={20} />
         </button>
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+        <h2 className="text-2xl font-bold text-foreground">
           Pembayaran
         </h2>
       </div>
@@ -489,43 +489,43 @@ const PaymentPage: React.FC = () => {
           <button
             type="button"
             onClick={refetchConfig}
-            className="px-4 py-2 rounded-xl font-bold text-sm bg-white dark:bg-gray-800 border border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300"
+            className="px-4 py-2 rounded-xl font-bold text-sm bg-card border border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300"
           >
             Coba lagi
           </button>
         </div>
       )}
 
-      <div className="bg-white dark:bg-gray-800 rounded-3xl p-6 space-y-3 border border-gray-50 dark:border-gray-700/50 shadow-sm">
-        <h3 className="font-bold text-gray-900 dark:text-gray-100">
+      <div className="bg-card rounded-3xl p-6 space-y-3 border border-border shadow-sm">
+        <h3 className="font-bold text-foreground">
           Ringkasan Pesanan
         </h3>
         {config.storeName && (
           <div className="flex justify-between text-sm">
-            <span className="text-gray-500 dark:text-gray-400">Restoran</span>
-            <span className="font-medium text-gray-900 dark:text-gray-100">
+            <span className="text-muted-foreground">Restoran</span>
+            <span className="font-medium text-foreground">
               {config.storeName}
             </span>
           </div>
         )}
         <div className="flex justify-between text-sm">
-          <span className="text-gray-500 dark:text-gray-400">Meja</span>
-          <span className="font-medium text-gray-900 dark:text-gray-100">
+          <span className="text-muted-foreground">Meja</span>
+          <span className="font-medium text-foreground">
             {bareTableDesignator(tableNumber) ?? tableNumber}
           </span>
         </div>
         {customerName && (
           <div className="flex justify-between text-sm">
-            <span className="text-gray-500 dark:text-gray-400">Pelanggan</span>
-            <span className="font-medium text-gray-900 dark:text-gray-100">
+            <span className="text-muted-foreground">Pelanggan</span>
+            <span className="font-medium text-foreground">
               {customerName}
             </span>
           </div>
         )}
-        <div className="space-y-1.5 pt-2 border-t border-gray-100 dark:border-gray-700">
+        <div className="space-y-1.5 pt-2 border-t border-border">
           <div className="flex justify-between text-sm">
-            <span className="text-gray-500 dark:text-gray-400">Subtotal</span>
-            <span className="text-gray-700 dark:text-gray-300">
+            <span className="text-muted-foreground">Subtotal</span>
+            <span className="text-foreground/80">
               Rp{subtotalValue.toLocaleString()}
             </span>
           </div>
@@ -538,10 +538,10 @@ const PaymentPage: React.FC = () => {
             </div>
           ))}
           <div className="flex justify-between text-sm">
-            <span className="text-gray-500 dark:text-gray-400">
+            <span className="text-muted-foreground">
               Pajak ({taxReady ? `${Math.round(config.taxRate * 100)}%` : "…"})
             </span>
-            <span className="text-gray-700 dark:text-gray-300">
+            <span className="text-foreground/80">
               {taxReady ? `Rp${tax.toLocaleString()}` : "…"}
             </span>
           </div>
@@ -550,27 +550,27 @@ const PaymentPage: React.FC = () => {
               total. A numeric 0 is shown as 0% and adds nothing. */}
           {config.serviceChargeRate !== null && (
             <div className="flex justify-between text-sm">
-              <span className="text-gray-500 dark:text-gray-400">
+              <span className="text-muted-foreground">
                 Service (
                 {taxReady
                   ? `${Math.round(config.serviceChargeRate * 100)}%`
                   : "…"}
                 )
               </span>
-              <span className="text-gray-700 dark:text-gray-300">
+              <span className="text-foreground/80">
                 {taxReady ? `Rp${serviceCharge.toLocaleString()}` : "…"}
               </span>
             </div>
           )}
         </div>
-        <div className="flex justify-between font-bold text-lg pt-2 border-t border-gray-100 dark:border-gray-700">
-          <span className="text-gray-900 dark:text-gray-100">Total</span>
+        <div className="flex justify-between font-bold text-lg pt-2 border-t border-border">
+          <span className="text-foreground">Total</span>
           <span className="text-primary">
             {taxReady ? `Rp${total.toLocaleString()}` : "…"}
           </span>
         </div>
         {quoteUnavailable && (
-          <p className="text-xs text-gray-500 dark:text-gray-400">
+          <p className="text-xs text-muted-foreground">
             Promo otomatis belum bisa dihitung sekarang. Total akhir dihitung
             saat pesanan dibuat dan tidak akan lebih tinggi dari ini.
           </p>
@@ -579,10 +579,10 @@ const PaymentPage: React.FC = () => {
 
       {promos.length > 0 && (
         <div className="bg-primary/5 dark:bg-primary/10 rounded-3xl p-5 space-y-3 border border-primary/15 dark:border-primary/20">
-          <h3 className="font-bold text-sm text-gray-900 dark:text-gray-100">
+          <h3 className="font-bold text-sm text-foreground">
             🎁 Promo Berjalan
           </h3>
-          <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+          <p className="text-xs text-muted-foreground leading-relaxed">
             Promo otomatis yang berlaku sudah dihitung di ringkasan di atas.
             Untuk promo berkode, sebutkan kodenya ke kasir saat membayar.
           </p>
@@ -592,11 +592,11 @@ const PaymentPage: React.FC = () => {
                 key={promo.id}
                 className="flex items-center justify-between gap-3 text-sm"
               >
-                <span className="text-gray-700 dark:text-gray-300 min-w-0 truncate">
+                <span className="text-foreground/80 min-w-0 truncate">
                   {promo.name}
                 </span>
                 {promo.code && (
-                  <span className="bg-white dark:bg-gray-800 border border-primary/20 text-primary text-xs font-mono font-bold px-2.5 py-1 rounded-lg shrink-0">
+                  <span className="bg-card border border-primary/20 text-primary text-xs font-mono font-bold px-2.5 py-1 rounded-lg shrink-0">
                     {promo.code}
                   </span>
                 )}
@@ -621,7 +621,7 @@ const PaymentPage: React.FC = () => {
           mobile bottom nav (Layout.tsx), which sits below it. Reverts to a
           normal in-flow button on desktop (md:), where there is no bottom
           nav. */}
-      <div className="fixed inset-x-0 bottom-[64px] z-40 bg-secondary/95 dark:bg-gray-900/95 backdrop-blur-lg border-t border-gray-100 dark:border-gray-700/50 px-4 py-3 md:static md:inset-auto md:z-auto md:bg-transparent md:dark:bg-transparent md:backdrop-blur-none md:border-0 md:px-0 md:py-0">
+      <div className="fixed inset-x-0 bottom-[64px] z-40 bg-secondary/95 backdrop-blur-lg border-t border-border px-4 py-3 md:static md:inset-auto md:z-auto md:bg-transparent md:dark:bg-transparent md:backdrop-blur-none md:border-0 md:px-0 md:py-0">
         <button
           onClick={handlePayment}
           disabled={processing || !taxReady || orderAlreadyRecorded}

@@ -167,7 +167,7 @@ const ProductDetailPage: React.FC = () => {
     return (
       <div className="text-center py-20">
         <p className="text-5xl mb-4">😕</p>
-        <p className="text-gray-500 dark:text-gray-400 font-medium">
+        <p className="text-muted-foreground font-medium">
           {error || "Produk tidak ditemukan"}
         </p>
         <button
@@ -321,7 +321,7 @@ const ProductDetailPage: React.FC = () => {
           <button
             onClick={() => navigate(-1)}
             aria-label="Kembali"
-            className="absolute top-3 left-3 z-30 p-2.5 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-full shadow-md border border-gray-100 dark:border-gray-700 text-gray-700 dark:text-gray-300 active:scale-95 transition-transform"
+            className="absolute top-3 left-3 z-30 p-2.5 bg-card/90 backdrop-blur-sm rounded-full shadow-md border border-border text-foreground/80 active:scale-95 transition-transform"
           >
             <ChevronLeft size={20} />
           </button>
@@ -364,8 +364,8 @@ const ProductDetailPage: React.FC = () => {
                     aria-label={`Lihat foto ${i + 1}`}
                     className={`h-1.5 rounded-full transition-all ${
                       i === safeIndex
-                        ? "w-5 bg-white"
-                        : "w-1.5 bg-white/60 hover:bg-white/80"
+                        ? "w-5 bg-card"
+                        : "w-1.5 bg-white/60 hover:bg-card/80"
                     }`}
                   />
                 ))}
@@ -384,7 +384,7 @@ const ProductDetailPage: React.FC = () => {
                 className={`shrink-0 rounded-xl overflow-hidden border-2 transition-all ${
                   i === safeIndex
                     ? "border-primary ring-2 ring-primary/20"
-                    : "border-gray-200 dark:border-gray-700 opacity-70"
+                    : "border-border opacity-70"
                 }`}
               >
                 <img
@@ -400,7 +400,7 @@ const ProductDetailPage: React.FC = () => {
 
       <div className="space-y-5">
         <div className="flex items-start justify-between">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
+          <h1 className="text-3xl font-bold text-foreground">
             {product.name}
           </h1>
           {displayReviewCount > 0 ? (
@@ -409,19 +409,19 @@ const ProductDetailPage: React.FC = () => {
               {averageRating > 0 ? averageRating.toFixed(1) : product.rating}
             </div>
           ) : (
-            <div className="flex items-center gap-1.5 text-gray-400 dark:text-gray-500 text-sm font-medium bg-gray-100 dark:bg-gray-800 px-3 py-1.5 rounded-full">
+            <div className="flex items-center gap-1.5 text-muted-foreground text-sm font-medium bg-muted px-3 py-1.5 rounded-full">
               <Star size={14} fill="none" />
               0 ulasan
             </div>
           )}
         </div>
 
-        <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+        <p className="text-foreground/80 leading-relaxed">
           {product.description}
         </p>
 
-        <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-          <span className="flex items-center gap-1.5 bg-gray-100 dark:bg-gray-800 px-3 py-1.5 rounded-full">
+        <div className="flex items-center gap-4 text-sm text-muted-foreground">
+          <span className="flex items-center gap-1.5 bg-muted px-3 py-1.5 rounded-full">
             ⏱ Estimasi {product.estimatedTime} menit
           </span>
           <span
@@ -437,14 +437,14 @@ const ProductDetailPage: React.FC = () => {
 
         {product.ingredients.length > 0 && (
           <div>
-            <h4 className="font-bold text-sm mb-3 text-gray-900 dark:text-gray-100">
+            <h4 className="font-bold text-sm mb-3 text-foreground">
               Bahan-bahan
             </h4>
             <div className="flex gap-2 flex-wrap">
               {product.ingredients.map((ing) => (
                 <span
                   key={ing}
-                  className="bg-secondary dark:bg-gray-700 px-3 py-1.5 rounded-full text-xs font-medium text-gray-600 dark:text-gray-400 border border-gray-100 dark:border-gray-600"
+                  className="bg-secondary px-3 py-1.5 rounded-full text-xs font-medium text-foreground/80 border border-border"
                 >
                   {ing}
                 </span>
@@ -467,9 +467,9 @@ const ProductDetailPage: React.FC = () => {
           onNotesChange={setNotes}
         />
 
-        <div className="bg-white dark:bg-gray-800 rounded-3xl p-6 space-y-4 border border-gray-50 dark:border-gray-700/50 shadow-sm">
+        <div className="bg-card rounded-3xl p-6 space-y-4 border border-border shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-gray-600 dark:text-gray-400 font-medium">
+            <span className="text-foreground/80 font-medium">
               Harga
             </span>
             <span className="font-bold text-2xl text-primary">
@@ -477,12 +477,12 @@ const ProductDetailPage: React.FC = () => {
             </span>
           </div>
           {addOnTotal > 0 && (
-            <div className="text-xs text-gray-400 dark:text-gray-500">
+            <div className="text-xs text-muted-foreground">
               (+ Rp{addOnTotal.toLocaleString()} topping)
             </div>
           )}
           {optionGroupsTotal > 0 && (
-            <div className="text-xs text-gray-400 dark:text-gray-500">
+            <div className="text-xs text-muted-foreground">
               (+ Rp{optionGroupsTotal.toLocaleString()} opsi)
             </div>
           )}
@@ -496,9 +496,9 @@ const ProductDetailPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="bg-white dark:bg-gray-800 rounded-3xl p-6 space-y-5 border border-gray-50 dark:border-gray-700/50 shadow-sm mt-6">
+      <div className="bg-card rounded-3xl p-6 space-y-5 border border-border shadow-sm mt-6">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="font-bold text-lg text-gray-900 dark:text-gray-100 flex items-center gap-2">
+          <h3 className="font-bold text-lg text-foreground flex items-center gap-2">
             <MessageSquare size={18} className="text-primary" />
             Ulasan Pembeli
           </h3>
@@ -511,7 +511,7 @@ const ProductDetailPage: React.FC = () => {
                 );
               }}
               aria-label="Urutkan ulasan"
-              className="appearance-none pl-3.5 pr-8 py-2 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-xs font-semibold text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer"
+              className="appearance-none pl-3.5 pr-8 py-2 rounded-full border border-border bg-card text-xs font-semibold text-foreground/80 focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer"
             >
               <option value="terbaru">Terbaru</option>
               <option value="terlama">Paling Lama</option>
@@ -519,14 +519,14 @@ const ProductDetailPage: React.FC = () => {
             </select>
             <ChevronDown
               size={14}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"
             />
           </div>
         </div>
 
         <div className="flex items-center gap-5">
           <div className="text-center shrink-0">
-            <p className="text-4xl font-extrabold text-gray-900 dark:text-gray-100 leading-none">
+            <p className="text-4xl font-extrabold text-foreground leading-none">
               {Number(displayRating).toFixed(1)}
             </p>
             <div className="flex justify-center gap-0.5 mt-2">
@@ -539,7 +539,7 @@ const ProductDetailPage: React.FC = () => {
                 />
               ))}
             </div>
-            <p className="text-xs text-gray-400 dark:text-gray-500 mt-1.5">
+            <p className="text-xs text-muted-foreground mt-1.5">
               {displayReviewCount} ulasan
             </p>
           </div>
@@ -551,17 +551,17 @@ const ProductDetailPage: React.FC = () => {
                 displayReviewCount > 0 ? (count / displayReviewCount) * 100 : 0;
               return (
                 <div key={value} className="flex items-center gap-2">
-                  <span className="w-7 text-xs text-gray-500 dark:text-gray-400 flex items-center gap-0.5">
+                  <span className="w-7 text-xs text-muted-foreground flex items-center gap-0.5">
                     {value}
                     <Star size={10} fill="currentColor" className="text-accent" />
                   </span>
-                  <div className="flex-1 h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
+                  <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
                     <div
                       className="h-full bg-accent rounded-full transition-all"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
-                  <span className="w-6 text-right text-xs text-gray-400 dark:text-gray-500">
+                  <span className="w-6 text-right text-xs text-muted-foreground">
                     {count}
                   </span>
                 </div>
@@ -570,7 +570,7 @@ const ProductDetailPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="h-px bg-gray-100 dark:bg-gray-700/60" />
+        <div className="h-px bg-muted" />
 
         {reviewError && (
           <div className="bg-destructive/10 border border-destructive/20 rounded-2xl p-4">
@@ -586,7 +586,7 @@ const ProductDetailPage: React.FC = () => {
               {visibleList.map((review) => (
               <div
                 key={review.id}
-                className="border border-gray-100 dark:border-gray-700 rounded-2xl p-4 space-y-3"
+                className="border border-border rounded-2xl p-4 space-y-3"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
@@ -594,10 +594,10 @@ const ProductDetailPage: React.FC = () => {
                       {(review.userName || "?").charAt(0)}
                     </div>
                     <div className="min-w-0">
-                      <p className="font-semibold text-sm text-gray-900 dark:text-gray-100 truncate">
+                      <p className="font-semibold text-sm text-foreground truncate">
                         {review.userName}
                       </p>
-                      <p className="text-xs text-gray-400 dark:text-gray-500 flex items-center gap-1 mt-0.5">
+                      <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
                         <Clock size={11} />
                         {formatReviewTime(review.createdAt)}
                       </p>
@@ -614,7 +614,7 @@ const ProductDetailPage: React.FC = () => {
                     ))}
                   </div>
                 </div>
-                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                <p className="text-sm text-foreground/80 leading-relaxed">
                   {review.comment}
                 </p>
               </div>
@@ -622,7 +622,7 @@ const ProductDetailPage: React.FC = () => {
           </div>
           {sortedReviews.length > visibleReviews && (
             <div className="space-y-2 pt-1">
-              <p className="text-center text-xs text-gray-400 dark:text-gray-500">
+              <p className="text-center text-xs text-muted-foreground">
                 Menampilkan {Math.min(visibleReviews, sortedReviews.length)} dari{" "}
                 {sortedReviews.length} ulasan
               </p>
@@ -630,7 +630,7 @@ const ProductDetailPage: React.FC = () => {
                 onClick={() => {
                   setVisibleReviews((c) => c + 5);
                 }}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl border border-gray-200 dark:border-gray-700 text-sm font-semibold text-gray-600 dark:text-gray-300 tap-scale hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl border border-border text-sm font-semibold text-foreground/80 tap-scale hover:bg-muted transition-colors"
               >
                 <ChevronDown size={16} />
                 Muat Lebih Banyak
@@ -640,10 +640,10 @@ const ProductDetailPage: React.FC = () => {
           </>
         ) : reviewError ? null : (
           <div className="text-center py-6">
-            <div className="w-12 h-12 mx-auto rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center mb-2">
-              <MessageSquare size={20} className="text-gray-300 dark:text-gray-600" />
+            <div className="w-12 h-12 mx-auto rounded-full bg-muted flex items-center justify-center mb-2">
+              <MessageSquare size={20} className="text-muted-foreground/70" />
             </div>
-            <p className="text-sm text-gray-400 dark:text-gray-500">
+            <p className="text-sm text-muted-foreground">
               Belum ada ulasan — jadilah yang pertama menilai produk ini!
             </p>
           </div>
@@ -658,9 +658,9 @@ const ProductDetailPage: React.FC = () => {
             Tulis Ulasan
           </button>
         ) : (
-          <div className="space-y-3 border border-gray-100 dark:border-gray-700 rounded-2xl p-4 bg-gray-50/60 dark:bg-gray-900/40">
+          <div className="space-y-3 border border-border rounded-2xl p-4 bg-muted/60">
             <div>
-              <p className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <p className="text-xs font-medium text-foreground/80 mb-2">
                 Nama
               </p>
               <input
@@ -671,7 +671,7 @@ const ProductDetailPage: React.FC = () => {
                 placeholder="Tulis namamu..."
                 maxLength={FIELD_LIMITS.PERSON_NAME}
                 aria-describedby={reviewNameCounterId}
-                className={`w-full border ${limitBorder(reviewName, FIELD_LIMITS.PERSON_NAME, "border-gray-200 dark:border-gray-700 focus:ring-primary/50")} rounded-xl p-3 text-sm bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2`}
+                className={`w-full border ${limitBorder(reviewName, FIELD_LIMITS.PERSON_NAME, "border-border focus:ring-primary/50")} rounded-xl p-3 text-sm bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2`}
               />
               <LengthCounter
                 id={reviewNameCounterId}
@@ -680,7 +680,7 @@ const ProductDetailPage: React.FC = () => {
               />
             </div>
             <div>
-              <p className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <p className="text-xs font-medium text-foreground/80 mb-2">
                 Rating
               </p>
               <div className="flex gap-1">
@@ -700,7 +700,7 @@ const ProductDetailPage: React.FC = () => {
               </div>
             </div>
             <div>
-              <p className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <p className="text-xs font-medium text-foreground/80 mb-2">
                 Komentar
               </p>
               <textarea
@@ -709,7 +709,7 @@ const ProductDetailPage: React.FC = () => {
                 placeholder="Tulis pengalamanmu..."
                 maxLength={FIELD_LIMITS.DESCRIPTION}
                 aria-describedby={reviewCommentCounterId}
-                className={`w-full border ${limitBorder(reviewComment, FIELD_LIMITS.DESCRIPTION, "border-gray-200 dark:border-gray-700 focus:ring-primary/50")} rounded-xl p-3 text-sm bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 resize-none`}
+                className={`w-full border ${limitBorder(reviewComment, FIELD_LIMITS.DESCRIPTION, "border-border focus:ring-primary/50")} rounded-xl p-3 text-sm bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 resize-none`}
                 rows={3}
               />
               <LengthCounter
@@ -726,7 +726,7 @@ const ProductDetailPage: React.FC = () => {
                   setReviewRating(0);
                   setReviewComment("");
                 }}
-                className="flex-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 py-3 rounded-2xl font-bold text-sm"
+                className="flex-1 bg-muted text-foreground/80 py-3 rounded-2xl font-bold text-sm"
               >
                 Batal
               </button>

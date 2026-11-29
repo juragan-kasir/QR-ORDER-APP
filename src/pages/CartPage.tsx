@@ -45,13 +45,13 @@ const CartPage: React.FC = () => {
   if (items.length === 0) {
     return (
       <div className="text-center py-24">
-        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gray-100 dark:bg-gray-800 mb-6">
-          <ShoppingBag size={36} className="text-gray-400 dark:text-gray-500" />
+        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-muted mb-6">
+          <ShoppingBag size={36} className="text-muted-foreground" />
         </div>
-        <p className="text-lg font-bold text-gray-700 dark:text-gray-300">
+        <p className="text-lg font-bold text-foreground/80">
           Keranjang masih kosong nih.
         </p>
-        <p className="text-gray-400 dark:text-gray-500 text-sm mt-1">
+        <p className="text-muted-foreground text-sm mt-1">
           Yuk pilih menu favoritmu!
         </p>
         <button
@@ -67,7 +67,7 @@ const CartPage: React.FC = () => {
   return (
     <div className="space-y-6 pb-40 md:pb-20">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+        <h2 className="text-2xl font-bold text-foreground">
           Keranjang Anda
         </h2>
         <button
@@ -93,22 +93,22 @@ const CartPage: React.FC = () => {
             aria-modal="true"
             aria-labelledby={clearConfirmTitleId}
             tabIndex={-1}
-            className="w-full max-w-sm bg-white dark:bg-gray-800 rounded-3xl shadow-2xl p-6 space-y-4 outline-none"
+            className="w-full max-w-sm bg-card rounded-3xl shadow-2xl p-6 space-y-4 outline-none"
           >
             <h3
               id={clearConfirmTitleId}
-              className="text-lg font-bold text-gray-900 dark:text-gray-100"
+              className="text-lg font-bold text-foreground"
             >
               Kosongkan Keranjang?
             </h3>
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <p className="text-sm text-muted-foreground">
               Semua item di keranjang akan dihapus. Tindakan ini bisa
               dibatalkan sebelum kamu menekan "Ya, Hapus".
             </p>
             <div className="flex gap-3 pt-2">
               <button
                 onClick={closeClearConfirm}
-                className="flex-1 py-3 rounded-2xl font-bold text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+                className="flex-1 py-3 rounded-2xl font-bold text-sm bg-muted text-foreground/80 hover:bg-muted-foreground/10 transition-colors"
               >
                 Batal
               </button>
@@ -126,14 +126,14 @@ const CartPage: React.FC = () => {
         </div>
       )}
 
-      <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+      <div className="flex items-center gap-2 text-xs text-muted-foreground">
         {table && (
           <span className="bg-primary/10 text-primary px-3 py-1.5 rounded-full font-medium">
             Meja {displayTable ?? "…"}
           </span>
         )}
         {searchParams.get("store") && (
-          <span className="bg-gray-100 dark:bg-gray-800 px-3 py-1.5 rounded-full font-medium">
+          <span className="bg-muted px-3 py-1.5 rounded-full font-medium">
             {config.storeName || "Toko"}
           </span>
         )}
@@ -143,7 +143,7 @@ const CartPage: React.FC = () => {
         {items.map((item) => (
           <div
             key={item.id}
-            className="bg-white dark:bg-gray-800 p-4 rounded-2xl flex items-center gap-4 border border-gray-50 dark:border-gray-700/50 shadow-sm"
+            className="bg-card p-4 rounded-2xl flex items-center gap-4 border border-border shadow-sm"
           >
             <img
               src={item.image}
@@ -153,13 +153,13 @@ const CartPage: React.FC = () => {
             />
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5 min-w-0">
-                <h4 className="font-bold truncate text-gray-900 dark:text-gray-100">
+                <h4 className="font-bold truncate text-foreground">
                   {item.name}
                 </h4>
                 {item.bundleId && <BundleBadge />}
               </div>
               {item.bundleItems && item.bundleItems.length > 0 && (
-                <p className="text-xs text-gray-400 dark:text-gray-500 truncate">
+                <p className="text-xs text-muted-foreground truncate">
                   Isi:{" "}
                   {item.bundleItems
                     .map((b) => (b.quantity > 1 ? `${b.name} x${b.quantity}` : b.name))
@@ -167,29 +167,29 @@ const CartPage: React.FC = () => {
                 </p>
               )}
               {item.customization?.size && (
-                <p className="text-xs text-gray-400 dark:text-gray-500">
+                <p className="text-xs text-muted-foreground">
                   {item.customization.size}
                 </p>
               )}
               {item.customization?.selectedOptions && item.customization.selectedOptions.length > 0 && (
-                <p className="text-xs text-gray-400 dark:text-gray-500 truncate">
+                <p className="text-xs text-muted-foreground truncate">
                   {item.customization.selectedOptions
                     .map((o) => `${o.groupName}: ${o.choiceName}`)
                     .join(", ")}
                 </p>
               )}
               {item.customization?.addOns && item.customization.addOns.length > 0 && (
-                <p className="text-xs text-gray-400 dark:text-gray-500 truncate">
+                <p className="text-xs text-muted-foreground truncate">
                   {item.customization.addOns.map((a) => a.name).join(", ")}
                 </p>
               )}
               {item.customization?.spiciness && (
-                <p className="text-xs text-gray-400 dark:text-gray-500">
+                <p className="text-xs text-muted-foreground">
                   Pedas: {item.customization.spiciness}
                 </p>
               )}
               {item.customization?.notes && (
-                <p className="text-xs text-gray-400 dark:text-gray-500 italic truncate">
+                <p className="text-xs text-muted-foreground italic truncate">
                   "{item.customization.notes}"
                 </p>
               )}
@@ -201,11 +201,11 @@ const CartPage: React.FC = () => {
               <button
                 onClick={() => updateQuantity(item.id, item.quantity - 1)}
                 aria-label="Kurangi jumlah"
-                className="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center font-bold text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+                className="w-10 h-10 rounded-full bg-muted flex items-center justify-center font-bold text-foreground/80 hover:bg-muted-foreground/10 transition-colors"
               >
                 −
               </button>
-              <span className="font-bold w-6 text-center text-gray-900 dark:text-gray-100">
+              <span className="font-bold w-6 text-center text-foreground">
                 {item.quantity}
               </span>
               <button
@@ -218,7 +218,7 @@ const CartPage: React.FC = () => {
               <button
                 onClick={() => removeItem(item.id)}
                 aria-label="Hapus item"
-                className="w-10 h-10 flex items-center justify-center rounded-full text-gray-300 dark:text-gray-600 ml-2 hover:text-red-500 transition-colors"
+                className="w-10 h-10 flex items-center justify-center rounded-full text-muted-foreground/70 ml-2 hover:text-red-500 transition-colors"
               >
                 <Trash2 size={16} />
               </button>
@@ -234,7 +234,7 @@ const CartPage: React.FC = () => {
           mobile bottom nav (Layout.tsx), which sits below it. Reverts to a
           normal in-flow button on desktop (md:), where there is no bottom
           nav and the page is short enough not to need this. */}
-      <div className="fixed inset-x-0 bottom-[64px] z-40 bg-secondary/95 dark:bg-gray-900/95 backdrop-blur-lg border-t border-gray-100 dark:border-gray-700/50 px-4 py-3 md:static md:inset-auto md:z-auto md:bg-transparent md:dark:bg-transparent md:backdrop-blur-none md:border-0 md:px-0 md:py-0">
+      <div className="fixed inset-x-0 bottom-[64px] z-40 bg-secondary/95 backdrop-blur-lg border-t border-border px-4 py-3 md:static md:inset-auto md:z-auto md:bg-transparent md:dark:bg-transparent md:backdrop-blur-none md:border-0 md:px-0 md:py-0">
         {activeRound ? (
           <AddRoundCta target={activeRound} onDone={() => navigate(href("/orders"))} />
         ) : (

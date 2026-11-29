@@ -56,10 +56,10 @@ const OrderStatusTracker: React.FC<OrderStatusTrackerProps> = ({
 
   return (
     <div
-      className={`${compact ? 'py-4' : 'p-6'} bg-gray-50 dark:bg-gray-800/50 rounded-3xl border border-gray-100 dark:border-gray-700/50`}
+      className={`${compact ? 'py-4' : 'p-6'} bg-muted rounded-3xl border border-border`}
     >
       <div className="relative flex justify-between">
-        <div className="absolute top-5 left-0 w-full h-0.5 bg-gray-200 dark:bg-gray-700 -z-0" />
+        <div className="absolute top-5 left-0 w-full h-0.5 bg-muted -z-0" />
         {standardSteps.map((step, index) => {
           const Icon = step.icon;
           const isCompleted = currentIndex >= 0 && index <= currentIndex;
@@ -73,7 +73,7 @@ const OrderStatusTracker: React.FC<OrderStatusTrackerProps> = ({
                 className={`p-3 rounded-full transition-all ${
                   isCompleted
                     ? 'bg-primary text-white shadow-md shadow-primary/30'
-                    : 'bg-white dark:bg-gray-800 text-gray-400 dark:text-gray-600 border border-gray-200 dark:border-gray-700'
+                    : 'bg-card text-muted-foreground border border-border'
                 }`}
               >
                 <Icon size={compact ? 16 : 20} />
@@ -82,7 +82,7 @@ const OrderStatusTracker: React.FC<OrderStatusTrackerProps> = ({
                 className={`text-[10px] font-bold text-center ${
                   isCompleted || isCurrent
                     ? 'text-primary'
-                    : 'text-gray-400 dark:text-gray-600'
+                    : 'text-muted-foreground'
                 }`}
               >
                 {step.label}
@@ -91,7 +91,7 @@ const OrderStatusTracker: React.FC<OrderStatusTrackerProps> = ({
           );
         })}
       </div>
-      <p className="text-center text-sm font-medium text-gray-600 dark:text-gray-400 mt-4">
+      <p className="text-center text-sm font-medium text-foreground/80 mt-4">
         Status: {currentStatus}
       </p>
     </div>

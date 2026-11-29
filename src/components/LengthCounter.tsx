@@ -17,7 +17,7 @@ const LengthCounter = ({ id, length, max }: LengthCounterProps) => {
       </span>
       <span
         className={`shrink-0 tabular-nums ${
-          atLimit ? "font-medium text-red-500" : "text-gray-400 dark:text-gray-500"
+          atLimit ? "font-medium text-red-500" : "text-muted-foreground"
         }`}
       >
         {length}/{max}

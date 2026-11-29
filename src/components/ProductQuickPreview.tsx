@@ -72,7 +72,7 @@ const ProductQuickPreview: React.FC<ProductQuickPreviewProps> = ({
             aria-modal="true"
             aria-labelledby={titleId}
             tabIndex={-1}
-            className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-white dark:bg-gray-800 rounded-t-3xl sm:rounded-3xl shadow-2xl outline-none"
+            className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-card rounded-t-3xl sm:rounded-3xl shadow-2xl outline-none"
           >
             <div className="relative">
               <img
@@ -100,7 +100,7 @@ const ProductQuickPreview: React.FC<ProductQuickPreviewProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Tutup preview"
-                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white dark:bg-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-200 shadow-sm hover:bg-white dark:hover:bg-gray-800 transition-colors"
+                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-card flex items-center justify-center text-foreground/80 shadow-sm hover:bg-card transition-colors"
               >
                 <X size={18} />
               </button>
@@ -118,7 +118,7 @@ const ProductQuickPreview: React.FC<ProductQuickPreviewProps> = ({
                     className={`shrink-0 rounded-xl overflow-hidden border-2 transition-all ${
                       i === safeIndex
                         ? "border-primary ring-2 ring-primary/20"
-                        : "border-gray-200 dark:border-gray-700 opacity-70"
+                        : "border-border opacity-70"
                     }`}
                   >
                     <img
@@ -140,7 +140,7 @@ const ProductQuickPreview: React.FC<ProductQuickPreviewProps> = ({
                     </span>
                     <h2
                       id={titleId}
-                      className="text-2xl font-display font-bold text-gray-900 dark:text-gray-100"
+                      className="text-2xl font-display font-bold text-foreground"
                     >
                       {product.name}
                     </h2>
@@ -149,24 +149,24 @@ const ProductQuickPreview: React.FC<ProductQuickPreviewProps> = ({
                     <div className="flex items-center gap-1.5 text-accent text-sm font-bold bg-accent/10 px-3 py-1.5 rounded-full shrink-0">
                       <Star size={14} fill="currentColor" />
                       <span>{product.rating}</span>
-                      <span className="text-gray-400 dark:text-gray-500 font-normal">
+                      <span className="text-muted-foreground font-normal">
                         ({product.reviewsCount})
                       </span>
                     </div>
                   ) : (
-                    <div className="flex items-center gap-1.5 text-gray-400 dark:text-gray-500 text-sm font-medium bg-gray-100 dark:bg-gray-700 px-3 py-1.5 rounded-full shrink-0">
+                    <div className="flex items-center gap-1.5 text-muted-foreground text-sm font-medium bg-muted px-3 py-1.5 rounded-full shrink-0">
                       <Star size={14} fill="none" />
                       <span>0 ulasan</span>
                     </div>
                   )}
                 </div>
-                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+                <p className="text-sm text-foreground/80 leading-relaxed mt-3">
                   {product.description}
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 flex-wrap">
-                <span className="flex items-center gap-1.5 bg-gray-100 dark:bg-gray-700 px-3 py-1.5 rounded-full">
+              <div className="flex items-center gap-2 text-sm text-muted-foreground flex-wrap">
+                <span className="flex items-center gap-1.5 bg-muted px-3 py-1.5 rounded-full">
                   <Clock size={14} />
                   Estimasi {product.estimatedTime} menit
                 </span>
@@ -184,14 +184,14 @@ const ProductQuickPreview: React.FC<ProductQuickPreviewProps> = ({
 
               {ingredients.length > 0 && (
                 <div>
-                  <h4 className="text-sm font-bold text-gray-900 dark:text-gray-100 mb-2">
+                  <h4 className="text-sm font-bold text-foreground mb-2">
                     Bahan-bahan
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {ingredients.slice(0, 10).map((ing) => (
                       <span
                         key={ing}
-                        className="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full text-xs font-medium text-gray-600 dark:text-gray-400"
+                        className="bg-muted px-3 py-1 rounded-full text-xs font-medium text-foreground/80"
                       >
                         {ing}
                       </span>
@@ -202,14 +202,14 @@ const ProductQuickPreview: React.FC<ProductQuickPreviewProps> = ({
 
               {sizes.length > 0 && (
                 <div>
-                  <h4 className="text-sm font-bold text-gray-900 dark:text-gray-100 mb-2">
+                  <h4 className="text-sm font-bold text-foreground mb-2">
                     Pilih Ukuran
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {sizes.map((s) => (
                       <span
                         key={s}
-                        className="px-3 py-1.5 rounded-full text-xs font-medium border-2 border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400"
+                        className="px-3 py-1.5 rounded-full text-xs font-medium border-2 border-border text-foreground/80"
                       >
                         {s}
                       </span>
@@ -220,14 +220,14 @@ const ProductQuickPreview: React.FC<ProductQuickPreviewProps> = ({
 
               {optionGroups.map((group) => (
                 <div key={group.id}>
-                  <h4 className="text-sm font-bold text-gray-900 dark:text-gray-100 mb-2">
+                  <h4 className="text-sm font-bold text-foreground mb-2">
                     {group.name}
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {group.choices.map((choice) => (
                       <span
                         key={choice.name}
-                        className="px-3 py-1.5 rounded-full text-xs font-medium border-2 border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400"
+                        className="px-3 py-1.5 rounded-full text-xs font-medium border-2 border-border text-foreground/80"
                       >
                         {choice.name}
                         {choice.price > 0 && (
@@ -241,14 +241,14 @@ const ProductQuickPreview: React.FC<ProductQuickPreviewProps> = ({
 
               {addOns.length > 0 && (
                 <div>
-                  <h4 className="text-sm font-bold text-gray-900 dark:text-gray-100 mb-2">
+                  <h4 className="text-sm font-bold text-foreground mb-2">
                     Extra Topping
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {addOns.map((a) => (
                       <span
                         key={a.id}
-                        className="px-3 py-1.5 rounded-full text-xs font-medium border-2 border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400"
+                        className="px-3 py-1.5 rounded-full text-xs font-medium border-2 border-border text-foreground/80"
                       >
                         {a.name}{" "}
                         <span className="opacity-70">
@@ -260,9 +260,9 @@ const ProductQuickPreview: React.FC<ProductQuickPreviewProps> = ({
                 </div>
               )}
 
-              <div className="pt-4 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between gap-3">
+              <div className="pt-4 border-t border-border flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs text-gray-400 dark:text-gray-500">
+                  <p className="text-xs text-muted-foreground">
                     {needsCustomization ? "Mulai dari" : "Harga"}
                   </p>
                   <span className="font-bold text-2xl text-primary">
@@ -288,7 +288,7 @@ const ProductQuickPreview: React.FC<ProductQuickPreviewProps> = ({
                     )}
                   </button>
                 ) : (
-                  <span className="text-sm text-gray-400 dark:text-gray-500 font-medium px-3 py-2">
+                  <span className="text-sm text-muted-foreground font-medium px-3 py-2">
                     Stok habis
                   </span>
                 )}

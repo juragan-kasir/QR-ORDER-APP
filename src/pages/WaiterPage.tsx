@@ -77,7 +77,7 @@ const WaiterPage: React.FC = () => {
   return (
     <div className="space-y-6 pb-20">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+        <h2 className="text-2xl font-bold text-foreground">
           Pelayan
         </h2>
         <button
@@ -100,16 +100,16 @@ const WaiterPage: React.FC = () => {
         </div>
       )}
 
-      <div className="bg-white dark:bg-gray-800 rounded-3xl p-6 space-y-5 border border-gray-50 dark:border-gray-700/50 shadow-sm">
+      <div className="bg-card rounded-3xl p-6 space-y-5 border border-border shadow-sm">
         <div className="text-center space-y-3">
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10">
             <Headphones size={36} className="text-primary" />
           </div>
           <div>
-            <h3 className="font-bold text-lg text-gray-900 dark:text-gray-100">
+            <h3 className="font-bold text-lg text-foreground">
               Butuh Bantuan?
             </h3>
-            <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">
+            <p className="text-muted-foreground text-sm mt-1">
               Minta bantuan pelayan kapan saja. Pilih kebutuhanmu di bawah.
             </p>
           </div>
@@ -118,13 +118,13 @@ const WaiterPage: React.FC = () => {
       </div>
 
       <div className="space-y-3">
-        <h3 className="font-bold text-gray-900 dark:text-gray-100">
+        <h3 className="font-bold text-foreground">
           Riwayat Permintaan
         </h3>
         {loading ? (
           <div className="text-center py-12">
             <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="text-gray-400 dark:text-gray-500 text-sm mt-3">
+            <p className="text-muted-foreground text-sm mt-3">
               Memuat permintaan...
             </p>
           </div>
@@ -132,7 +132,7 @@ const WaiterPage: React.FC = () => {
           loadError ? null : (
             <div className="text-center py-12">
               <p className="text-4xl mb-3">✨</p>
-              <p className="text-gray-400 dark:text-gray-500 text-sm">
+              <p className="text-muted-foreground text-sm">
                 Belum ada permintaan.
               </p>
             </div>
@@ -143,7 +143,7 @@ const WaiterPage: React.FC = () => {
             return (
               <div
                 key={req.id}
-                className="bg-white dark:bg-gray-800 rounded-2xl p-4 border border-gray-50 dark:border-gray-700/50 shadow-sm space-y-2"
+                className="bg-card rounded-2xl p-4 border border-border shadow-sm space-y-2"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
@@ -151,10 +151,10 @@ const WaiterPage: React.FC = () => {
                       {typeIcon[req.type] || "🧑‍🍳"}
                     </span>
                     <div>
-                      <p className="font-bold text-sm text-gray-900 dark:text-gray-100">
+                      <p className="font-bold text-sm text-foreground">
                         {req.type}
                       </p>
-                      <p className="text-xs text-gray-400 dark:text-gray-500">
+                      <p className="text-xs text-muted-foreground">
                         {new Date(req.createdAt).toLocaleString("id-ID")}
                       </p>
                     </div>
@@ -166,11 +166,11 @@ const WaiterPage: React.FC = () => {
                   </span>
                 </div>
                 {req.notes && (
-                  <p className="text-xs text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-700/30 rounded-xl px-3 py-2">
+                  <p className="text-xs text-muted-foreground bg-muted rounded-xl px-3 py-2">
                     {req.notes}
                   </p>
                 )}
-                <p className="text-[10px] uppercase tracking-wide text-gray-300 dark:text-gray-600 font-bold">
+                <p className="text-[10px] uppercase tracking-wide text-muted-foreground/70 font-bold">
                   {req.requestNumber}
                 </p>
               </div>

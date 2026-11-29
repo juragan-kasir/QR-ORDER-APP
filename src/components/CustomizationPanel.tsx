@@ -32,10 +32,10 @@ const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
 }) => {
   const notesCounterId = useId();
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-3xl p-6 space-y-6 border border-gray-50 dark:border-gray-700/50 shadow-sm">
+    <div className="bg-card rounded-3xl p-6 space-y-6 border border-border shadow-sm">
       {product.sizes && product.sizes.length > 0 && (
         <div>
-          <h4 className="font-bold text-sm mb-3 text-gray-900 dark:text-gray-100">Pilih Ukuran</h4>
+          <h4 className="font-bold text-sm mb-3 text-foreground">Pilih Ukuran</h4>
           <div className="flex gap-2 flex-wrap">
             {product.sizes.map((size) => (
               <button
@@ -46,7 +46,7 @@ const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
                 className={`px-5 py-2.5 rounded-full text-sm font-medium border-2 transition-all ${
                   selectedSize === size
                     ? 'bg-primary text-white border-primary shadow-md shadow-primary/20'
-                    : 'bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-600 hover:border-primary/50'
+                    : 'bg-muted text-foreground/80 border-border hover:border-primary/50'
                 }`}
               >
                 {size}
@@ -58,7 +58,7 @@ const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
 
       {product.optionGroups?.map((group) => (
         <div key={group.id}>
-          <h4 className="font-bold text-sm mb-3 text-gray-900 dark:text-gray-100">{group.name}</h4>
+          <h4 className="font-bold text-sm mb-3 text-foreground">{group.name}</h4>
           <div className="flex gap-2 flex-wrap">
             {group.choices.map((choice) => {
               const isSelected = selectedOptionChoices[group.id] === choice.name;
@@ -71,7 +71,7 @@ const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
                   className={`px-5 py-2.5 rounded-full text-sm font-medium border-2 transition-all ${
                     isSelected
                       ? 'bg-primary text-white border-primary shadow-md shadow-primary/20'
-                      : 'bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-600 hover:border-primary/50'
+                      : 'bg-muted text-foreground/80 border-border hover:border-primary/50'
                   }`}
                 >
                   {choice.name}
@@ -89,7 +89,7 @@ const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
 
       {product.spicinessLevels && product.spicinessLevels.length > 0 && (
         <div>
-          <h4 className="font-bold text-sm mb-3 text-gray-900 dark:text-gray-100">Level Pedas</h4>
+          <h4 className="font-bold text-sm mb-3 text-foreground">Level Pedas</h4>
           <div className="flex gap-2 flex-wrap">
             {product.spicinessLevels.map((level) => (
               <button
@@ -102,7 +102,7 @@ const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
                 className={`px-5 py-2.5 rounded-full text-sm font-medium border-2 transition-all ${
                   selectedSpiciness === level
                     ? 'bg-primary text-white border-primary shadow-md shadow-primary/20'
-                    : 'bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-600 hover:border-primary/50'
+                    : 'bg-muted text-foreground/80 border-border hover:border-primary/50'
                 }`}
               >
                 {level}
@@ -114,7 +114,7 @@ const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
 
       {product.addOns && product.addOns.length > 0 && (
         <div>
-          <h4 className="font-bold text-sm mb-3 text-gray-900 dark:text-gray-100">Extra Topping</h4>
+          <h4 className="font-bold text-sm mb-3 text-foreground">Extra Topping</h4>
           <div className="flex gap-2 flex-wrap">
             {product.addOns.map((addOn) => {
               const isSelected = selectedAddOns.includes(addOn.id);
@@ -125,7 +125,7 @@ const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
                   className={`px-5 py-2.5 rounded-full text-sm font-medium border-2 transition-all ${
                     isSelected
                       ? 'bg-primary text-white border-primary shadow-md shadow-primary/20'
-                      : 'bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-600 hover:border-primary/50'
+                      : 'bg-muted text-foreground/80 border-border hover:border-primary/50'
                   }`}
                 >
                   {addOn.name}
@@ -140,14 +140,14 @@ const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
       )}
 
       <div>
-        <h4 className="font-bold text-sm mb-3 text-gray-900 dark:text-gray-100">Catatan Khusus</h4>
+        <h4 className="font-bold text-sm mb-3 text-foreground">Catatan Khusus</h4>
         <textarea
           value={notes}
           onChange={(e) => onNotesChange(e.target.value)}
           placeholder="Contoh: tanpa bawang, es sedikit, dll."
           maxLength={FIELD_LIMITS.DESCRIPTION}
           aria-describedby={notesCounterId}
-          className={`w-full p-4 border-2 ${limitBorder(notes, FIELD_LIMITS.DESCRIPTION, 'border-gray-200 dark:border-gray-600 focus:ring-primary/30 focus:border-primary')} rounded-2xl text-sm focus:outline-none focus:ring-2 resize-none bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 transition-colors`}
+          className={`w-full p-4 border-2 ${limitBorder(notes, FIELD_LIMITS.DESCRIPTION, 'border-border focus:ring-primary/30 focus:border-primary')} rounded-2xl text-sm focus:outline-none focus:ring-2 resize-none bg-muted text-foreground placeholder:text-muted-foreground transition-colors`}
           rows={3}
         />
         <LengthCounter id={notesCounterId} length={notes.length} max={FIELD_LIMITS.DESCRIPTION} />

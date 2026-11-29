@@ -22,7 +22,7 @@ const AddRoundCta: React.FC<{ target: AddRoundTarget; onDone: () => void }> = ({
 
   return (
     <div className="space-y-2">
-      <p className="text-xs text-gray-500 dark:text-gray-400 text-center">
+      <p className="text-xs text-muted-foreground text-center">
         Menu ini ditambahkan ke pesanan #{target.orderNumber} dan dibayar bersama di kasir.
       </p>
       {error && (
