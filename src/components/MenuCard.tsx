@@ -65,7 +65,7 @@ const MenuCard: React.FC<MenuCardProps> = ({ product }) => {
   return (
     <div
       onClick={() => navigate(href(`/product/${product.id}`))}
-      className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm dark:shadow-gray-900/30 overflow-hidden tap-scale cursor-pointer border border-gray-50 dark:border-gray-700/50 transition-colors"
+      className="bg-card rounded-3xl shadow-sm dark:shadow-gray-900/30 overflow-hidden tap-scale cursor-pointer border border-border transition-colors"
     >
       <div className="relative">
         <img
@@ -94,24 +94,24 @@ const MenuCard: React.FC<MenuCardProps> = ({ product }) => {
           type="button"
           onClick={openPreview}
           aria-label="Lihat detail"
-          className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 text-gray-700 dark:text-gray-300 flex items-center justify-center shadow-sm hover:bg-white dark:hover:bg-gray-800 transition-colors"
+          className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-card border border-border text-foreground/80 flex items-center justify-center shadow-sm hover:bg-card transition-colors"
         >
           <Eye size={16} />
         </button>
       </div>
       <div className="p-4 space-y-2.5">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-bold text-base line-clamp-1 text-gray-900 dark:text-gray-100">{product.name}</h3>
+          <h3 className="font-bold text-base line-clamp-1 text-foreground">{product.name}</h3>
         </div>
-        <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed">{product.description}</p>
+        <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">{product.description}</p>
         {product.reviewsCount > 0 ? (
           <div className="flex items-center gap-1.5 text-accent text-xs font-bold">
             <Star size={12} fill="currentColor" />
             <span>{product.rating}</span>
-            <span className="text-gray-400 dark:text-gray-500 font-normal">({product.reviewsCount})</span>
+            <span className="text-muted-foreground font-normal">({product.reviewsCount})</span>
           </div>
         ) : (
-          <div className="flex items-center gap-1.5 text-gray-400 dark:text-gray-500 text-xs font-medium">
+          <div className="flex items-center gap-1.5 text-muted-foreground text-xs font-medium">
             <Star size={12} fill="none" />
             <span>0 ulasan</span>
           </div>
@@ -139,7 +139,7 @@ const MenuCard: React.FC<MenuCardProps> = ({ product }) => {
               )}
             </button>
           ) : (
-            <span className="text-xs text-gray-400 dark:text-gray-500 font-medium px-3 py-2">
+            <span className="text-xs text-muted-foreground font-medium px-3 py-2">
               Stok habis
             </span>
           )}

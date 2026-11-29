@@ -70,7 +70,7 @@ const HomePage: React.FC = () => {
           {Array.from({ length: 6 }).map((_, i) => (
             <div
               key={i}
-              className="bg-white dark:bg-gray-800 rounded-3xl overflow-hidden space-y-4 p-4 border border-gray-50 dark:border-gray-700/50"
+              className="bg-card rounded-3xl overflow-hidden space-y-4 p-4 border border-border"
             >
               <Skeleton width="100%" height="11rem" borderRadius="1rem" />
               <Skeleton width="80%" height="1.2rem" borderRadius="0.5rem" />
@@ -87,8 +87,8 @@ const HomePage: React.FC = () => {
     return (
       <div className="text-center py-20 space-y-4">
         <p className="text-5xl mb-4">⚠️</p>
-        <p className="text-gray-500 dark:text-gray-400 font-medium">{error}</p>
-        <p className="text-gray-400 dark:text-gray-500 text-sm">
+        <p className="text-muted-foreground font-medium">{error}</p>
+        <p className="text-muted-foreground text-sm">
           Coba muat ulang halaman atau tekan tombol di bawah.
         </p>
         <button
@@ -104,10 +104,10 @@ const HomePage: React.FC = () => {
   return (
     <div className="space-y-6">
       <header className="space-y-2">
-        <h1 className="text-3xl font-display text-gray-900 dark:text-gray-100">
+        <h1 className="text-3xl font-display text-foreground">
           Halo, mau makan apa hari ini?
         </h1>
-        <p className="text-gray-500 dark:text-gray-400">
+        <p className="text-muted-foreground">
           Pilih menu favoritmu dan mulai pesan!
         </p>
         <div className="flex items-center gap-2">
@@ -117,7 +117,7 @@ const HomePage: React.FC = () => {
             </span>
           )}
           {config.storeName && (
-            <span className="bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 px-3 py-1.5 rounded-full text-xs font-bold">
+            <span className="bg-muted text-foreground/80 px-3 py-1.5 rounded-full text-xs font-bold">
               {config.storeName}
             </span>
           )}
@@ -154,7 +154,7 @@ const HomePage: React.FC = () => {
           className={`px-4 py-2.5 rounded-full font-medium whitespace-nowrap transition-all text-sm shadow-sm ${
             selectedCategory === "All"
               ? "bg-primary text-white shadow-md shadow-primary/20"
-              : "bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-100 dark:border-gray-700"
+              : "bg-card text-foreground/80 border border-border"
           }`}
         >
           Semua
@@ -166,7 +166,7 @@ const HomePage: React.FC = () => {
             className={`px-4 py-2.5 rounded-full font-medium whitespace-nowrap transition-all text-sm shadow-sm ${
               selectedCategory === cat.id
                 ? "bg-primary text-white shadow-md shadow-primary/20"
-                : "bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-100 dark:border-gray-700"
+                : "bg-card text-foreground/80 border border-border"
             }`}
           >
             <CategoryIcon icon={cat.icon} className="text-base leading-none" />{" "}
@@ -178,10 +178,10 @@ const HomePage: React.FC = () => {
       {filteredProducts.length === 0 && filteredBundles.length === 0 ? (
         <div className="text-center py-20">
           <p className="text-5xl mb-4">🔍</p>
-          <p className="text-gray-500 dark:text-gray-400 font-medium">
+          <p className="text-muted-foreground font-medium">
             Tidak ada menu yang cocok dengan pencarianmu.
           </p>
-          <p className="text-gray-400 dark:text-gray-500 text-sm mt-1">
+          <p className="text-muted-foreground text-sm mt-1">
             Coba kata kunci atau filter lain.
           </p>
         </div>
@@ -191,7 +191,7 @@ const HomePage: React.FC = () => {
           {filteredBundles.length > 0 && (
             <section className="space-y-3">
               <div className="flex items-center gap-2">
-                <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">
+                <h2 className="text-lg font-bold text-foreground">
                   🎁 Bundle Spesial
                 </h2>
                 <span className="bg-primary/10 text-primary px-2.5 py-0.5 rounded-full text-xs font-bold">

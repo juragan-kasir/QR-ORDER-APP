@@ -53,7 +53,7 @@ const Panel = ({ initial = "" }: { initial?: string }) => {
 describe("LengthCounter (DR-28)", () => {
   test("shows the count and the maximum; the limit line only at the maximum", () => {
     const { rerender } = render(<LengthCounter id="c" length={3} max={5} />);
-    expect(screen.getByText("3/5")).toHaveClass("text-gray-400");
+    expect(screen.getByText("3/5")).toHaveClass("text-muted-foreground");
     expect(screen.getByText("Sudah mencapai batas maksimal")).toHaveClass("invisible");
     rerender(<LengthCounter id="c" length={5} max={5} />);
     expect(screen.getByText("5/5")).toHaveClass("text-red-500");

@@ -53,7 +53,7 @@
   --color-card: #1f2937;
   --color-foreground: #f5f5f5;
   --color-card-foreground: #f5f5f5;
-  --color-muted: #1f2937;
+  --color-muted: #374151; /* gray-700: chip/latar sekunder tetap kontras di atas kartu */
   --color-muted-foreground: #9ca3af;
   --color-border: #374151;
   color-scheme: dark;

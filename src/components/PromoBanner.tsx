@@ -169,7 +169,7 @@ const PromoBanner: React.FC<PromoBannerProps> = ({ promos, className = "" }) => 
               onClick={() => { setCurrent(idx); }}
               className={`h-1.5 rounded-full transition-all duration-300 ${
                 idx === current
-                  ? "w-5 bg-white"
+                  ? "w-5 bg-card"
                   : "w-1.5 bg-white/50"
               }`}
               aria-label={`Slide ${idx + 1}`}

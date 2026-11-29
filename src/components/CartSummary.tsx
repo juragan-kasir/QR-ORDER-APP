@@ -23,16 +23,16 @@ const CartSummary: React.FC<CartSummaryProps> = ({ showDetails = true }) => {
   const total = base + tax + serviceCharge;
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-3xl p-6 space-y-4 border border-gray-50 dark:border-gray-700/50 shadow-sm">
+    <div className="bg-card rounded-3xl p-6 space-y-4 border border-border shadow-sm">
       <div className="flex items-center justify-between">
-        <span className="text-gray-600 dark:text-gray-400 font-medium">Total Item</span>
-        <span className="font-bold text-gray-900 dark:text-gray-100">{totalItems()}</span>
+        <span className="text-foreground/80 font-medium">Total Item</span>
+        <span className="font-bold text-foreground">{totalItems()}</span>
       </div>
       {showDetails && (
         <>
           <div className="flex justify-between text-sm">
-            <span className="text-gray-500 dark:text-gray-400">Subtotal</span>
-            <span className="text-gray-700 dark:text-gray-300">Rp{base.toLocaleString()}</span>
+            <span className="text-muted-foreground">Subtotal</span>
+            <span className="text-foreground/80">Rp{base.toLocaleString()}</span>
           </div>
           {configError ? (
             <div className="space-y-2 rounded-2xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 p-3">
@@ -42,7 +42,7 @@ const CartSummary: React.FC<CartSummaryProps> = ({ showDetails = true }) => {
               <button
                 type="button"
                 onClick={refetchConfig}
-                className="px-3 py-1.5 rounded-xl font-bold text-xs bg-white dark:bg-gray-800 border border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300"
+                className="px-3 py-1.5 rounded-xl font-bold text-xs bg-card border border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300"
               >
                 Coba lagi
               </button>
@@ -50,10 +50,10 @@ const CartSummary: React.FC<CartSummaryProps> = ({ showDetails = true }) => {
           ) : (
             <>
               <div className="flex justify-between text-sm">
-                <span className="text-gray-500 dark:text-gray-400">
+                <span className="text-muted-foreground">
                   Pajak ({taxReady ? `${Math.round(config.taxRate * 100)}%` : "…"})
                 </span>
-                <span className="text-gray-700 dark:text-gray-300">
+                <span className="text-foreground/80">
                   {taxReady ? `Rp${tax.toLocaleString()}` : "…"}
                 </span>
               </div>
@@ -61,20 +61,20 @@ const CartSummary: React.FC<CartSummaryProps> = ({ showDetails = true }) => {
                   applicable (null); a numeric 0 is shown and adds nothing. */}
               {config.serviceChargeRate !== null && (
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-500 dark:text-gray-400">
+                  <span className="text-muted-foreground">
                     Service Charge (
                     {taxReady
                       ? `${Math.round(config.serviceChargeRate * 100)}%`
                       : "…"}
                     )
                   </span>
-                  <span className="text-gray-700 dark:text-gray-300">
+                  <span className="text-foreground/80">
                     {taxReady ? `Rp${serviceCharge.toLocaleString()}` : "…"}
                   </span>
                 </div>
               )}
-              <div className="border-t border-gray-100 dark:border-gray-700 pt-3 flex justify-between font-bold text-lg">
-                <span className="text-gray-900 dark:text-gray-100">Total</span>
+              <div className="border-t border-border pt-3 flex justify-between font-bold text-lg">
+                <span className="text-foreground">Total</span>
                 <span className="text-primary">
                   {taxReady ? `Rp${total.toLocaleString()}` : "…"}
                 </span>
@@ -85,7 +85,7 @@ const CartSummary: React.FC<CartSummaryProps> = ({ showDetails = true }) => {
       )}
       {!showDetails && (
         <div className="flex justify-between font-bold text-lg">
-          <span className="text-gray-900 dark:text-gray-100">Total</span>
+          <span className="text-foreground">Total</span>
           <span className="text-primary">
             {/* DR-17 (N1): same rule as the detailed view — no zero-tax
                 total while the quote is idle/loading/missing/error. */}

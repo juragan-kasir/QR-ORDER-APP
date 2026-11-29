@@ -33,7 +33,7 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
     <>
       <div
         onClick={() => setDetailOpen(true)}
-        className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm dark:shadow-gray-900/30 overflow-hidden tap-scale cursor-pointer border border-gray-50 dark:border-gray-700/50 transition-colors"
+        className="bg-card rounded-3xl shadow-sm dark:shadow-gray-900/30 overflow-hidden tap-scale cursor-pointer border border-border transition-colors"
       >
         <div className="relative">
           <img
@@ -59,11 +59,11 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
         </div>
         <div className="p-4 space-y-2.5">
           <div className="flex items-start justify-between gap-2">
-            <h3 className="font-bold text-base line-clamp-1 text-gray-900 dark:text-gray-100">
+            <h3 className="font-bold text-base line-clamp-1 text-foreground">
               {bundle.name}
             </h3>
           </div>
-          <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed">
+          <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
             {bundle.description}
           </p>
 
@@ -72,7 +72,7 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
             {bundle.items.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400"
+                className="flex items-center justify-between text-xs text-muted-foreground"
               >
                 <span className="flex items-center gap-1">
                   <Package size={10} />
@@ -91,7 +91,7 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
                 Rp{bundle.bundlePrice.toLocaleString()}
               </span>
               {bundle.originalPrice > bundle.bundlePrice && (
-                <span className="text-xs text-gray-400 dark:text-gray-500 line-through">
+                <span className="text-xs text-muted-foreground line-through">
                   Rp{bundle.originalPrice.toLocaleString()}
                 </span>
               )}
@@ -105,7 +105,7 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
                 <Package size={18} strokeWidth={2.5} />
               </button>
             ) : (
-              <span className="text-xs text-gray-400 dark:text-gray-500 font-medium px-3 py-2">
+              <span className="text-xs text-muted-foreground font-medium px-3 py-2">
                 Tidak tersedia
               </span>
             )}
@@ -137,7 +137,7 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
                   aria-modal="true"
                   aria-labelledby={titleId}
                   tabIndex={-1}
-                  className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-white dark:bg-gray-800 rounded-t-3xl sm:rounded-3xl shadow-2xl outline-none"
+                  className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-card rounded-t-3xl sm:rounded-3xl shadow-2xl outline-none"
                 >
                   <div className="relative">
                     <img
@@ -153,7 +153,7 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
                       type="button"
                       onClick={() => setDetailOpen(false)}
                       aria-label="Tutup detail bundle"
-                      className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white dark:bg-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-200 shadow-sm hover:bg-white dark:hover:bg-gray-800 transition-colors"
+                      className="absolute top-3 right-3 w-9 h-9 rounded-full bg-card flex items-center justify-center text-foreground/80 shadow-sm hover:bg-card transition-colors"
                     >
                       <X size={18} />
                     </button>
@@ -163,19 +163,19 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
                     <div>
                       <h2
                         id={titleId}
-                        className="text-2xl font-display font-bold text-gray-900 dark:text-gray-100"
+                        className="text-2xl font-display font-bold text-foreground"
                       >
                         {bundle.name}
                       </h2>
                       {bundle.description && (
-                        <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mt-2">
+                        <p className="text-sm text-foreground/80 leading-relaxed mt-2">
                           {bundle.description}
                         </p>
                       )}
                     </div>
 
                     <div>
-                      <h4 className="text-sm font-bold text-gray-900 dark:text-gray-100 mb-3 flex items-center gap-1.5">
+                      <h4 className="text-sm font-bold text-foreground mb-3 flex items-center gap-1.5">
                         <Package size={16} className="text-primary" />
                         Isi Paket Bundle ({bundle.items.length} item)
                       </h4>
@@ -183,7 +183,7 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
                         {bundle.items.map((item) => (
                           <div
                             key={item.id}
-                            className="flex items-center justify-between p-3 rounded-2xl bg-gray-50 dark:bg-gray-700/50 border border-gray-100 dark:border-gray-700"
+                            className="flex items-center justify-between p-3 rounded-2xl bg-muted border border-border"
                           >
                             <div className="flex items-center gap-3">
                               {item.productImage && (
@@ -194,15 +194,15 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
                                 />
                               )}
                               <div>
-                                <p className="font-semibold text-sm text-gray-900 dark:text-gray-100">
+                                <p className="font-semibold text-sm text-foreground">
                                   {item.productName}
                                 </p>
-                                <p className="text-xs text-gray-500 dark:text-gray-400">
+                                <p className="text-xs text-muted-foreground">
                                   Qty: {item.quantity}
                                 </p>
                               </div>
                             </div>
-                            <span className="font-bold text-sm text-gray-800 dark:text-gray-200">
+                            <span className="font-bold text-sm text-foreground">
                               Rp{item.unitPrice.toLocaleString()}
                             </span>
                           </div>
@@ -210,9 +210,9 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
                       </div>
                     </div>
 
-                    <div className="pt-4 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between gap-3">
+                    <div className="pt-4 border-t border-border flex items-center justify-between gap-3">
                       <div>
-                        <p className="text-xs text-gray-400 dark:text-gray-500">
+                        <p className="text-xs text-muted-foreground">
                           Harga Paket
                         </p>
                         <div className="flex items-center gap-2">
@@ -220,7 +220,7 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
                             Rp{bundle.bundlePrice.toLocaleString()}
                           </span>
                           {bundle.originalPrice > bundle.bundlePrice && (
-                            <span className="text-xs text-gray-400 dark:text-gray-500 line-through">
+                            <span className="text-xs text-muted-foreground line-through">
                               Rp{bundle.originalPrice.toLocaleString()}
                             </span>
                           )}
@@ -236,7 +236,7 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
                           Tambah ke Keranjang
                         </button>
                       ) : (
-                        <span className="text-sm text-gray-400 dark:text-gray-500 font-medium px-3 py-2">
+                        <span className="text-sm text-muted-foreground font-medium px-3 py-2">
                           Tidak tersedia
                         </span>
                       )}

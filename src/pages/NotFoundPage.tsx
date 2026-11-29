@@ -14,10 +14,10 @@ const NotFoundPage: React.FC = () => {
     <div className="text-center py-24 space-y-6">
       <div className="text-6xl">🤔</div>
       <div>
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
+        <h1 className="text-3xl font-bold text-foreground">
           404
         </h1>
-        <p className="text-gray-500 dark:text-gray-400 mt-2">
+        <p className="text-muted-foreground mt-2">
           Halaman yang kamu cari tidak ditemukan.
         </p>
       </div>

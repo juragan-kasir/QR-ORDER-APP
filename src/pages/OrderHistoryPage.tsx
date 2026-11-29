@@ -172,7 +172,7 @@ const OrderHistoryPage: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-20">
-      <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+      <h2 className="text-2xl font-bold text-foreground">
         Riwayat Pesanan
       </h2>
 
@@ -187,7 +187,7 @@ const OrderHistoryPage: React.FC = () => {
             className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
               statusFilter === f.id
                 ? "bg-primary text-white"
-                : "bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-100 dark:border-gray-700"
+                : "bg-card text-foreground/80 border border-border"
             }`}
           >
             {f.label}
@@ -207,7 +207,7 @@ const OrderHistoryPage: React.FC = () => {
           {Array.from({ length: 3 }).map((_, i) => (
             <div
               key={i}
-              className="bg-white dark:bg-gray-800 rounded-3xl p-6 space-y-4 border border-gray-50 dark:border-gray-700/50"
+              className="bg-card rounded-3xl p-6 space-y-4 border border-border"
             >
               <div className="flex justify-between">
                 <Skeleton width="30%" height="1.2rem" borderRadius="0.5rem" />
@@ -220,7 +220,7 @@ const OrderHistoryPage: React.FC = () => {
       ) : error ? (
         <div className="text-center py-24">
           <p className="text-5xl mb-4">⚠️</p>
-          <p className="text-gray-500 dark:text-gray-400 font-medium">{error}</p>
+          <p className="text-muted-foreground font-medium">{error}</p>
           <button
             onClick={fetchOrders}
             className="mt-4 text-primary font-bold text-sm flex items-center gap-1.5 mx-auto"
@@ -230,10 +230,10 @@ const OrderHistoryPage: React.FC = () => {
         </div>
       ) : orders.length === 0 ? (
         <div className="text-center py-24">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gray-100 dark:bg-gray-800 mb-6">
-            <History size={36} className="text-gray-400 dark:text-gray-500" />
+          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-muted mb-6">
+            <History size={36} className="text-muted-foreground" />
           </div>
-          <p className="text-gray-500 dark:text-gray-400 font-medium">
+          <p className="text-muted-foreground font-medium">
             {statusFilter === "all"
               ? "Tidak ada riwayat pesanan."
               : `Tidak ada pesanan berstatus ${STATUS_FILTERS.find((f) => f.id === statusFilter)?.label}.`}
@@ -245,15 +245,15 @@ const OrderHistoryPage: React.FC = () => {
             {orders.map((order) => (
               <div
                 key={order.id}
-                className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm dark:shadow-gray-900/30 overflow-hidden border border-gray-50 dark:border-gray-700/50"
+                className="bg-card rounded-3xl shadow-sm dark:shadow-gray-900/30 overflow-hidden border border-border"
               >
-                <div className="p-5 flex justify-between items-center border-b border-gray-100 dark:border-gray-700">
+                <div className="p-5 flex justify-between items-center border-b border-border">
                   <div>
-                    <h3 className="font-bold text-gray-900 dark:text-gray-100">
+                    <h3 className="font-bold text-foreground">
                       #
                       {(order.orderNumber || order.id).slice(0, 10).toUpperCase()}
                     </h3>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                    <p className="text-xs text-muted-foreground mt-0.5">
                       {new Date(order.createdAt).toLocaleDateString("id-ID", {
                         day: "numeric",
                         month: "long",
@@ -269,17 +269,17 @@ const OrderHistoryPage: React.FC = () => {
                 <div className="p-5 space-y-2">
                   {order.items.map((item, idx) => (
                     <div key={idx} className="flex justify-between text-sm gap-2">
-                      <span className="text-gray-600 dark:text-gray-400 flex items-center gap-1.5 min-w-0 truncate">
+                      <span className="text-foreground/80 flex items-center gap-1.5 min-w-0 truncate">
                         {item.bundleName || item.name} x{item.quantity}
                         {item.bundleId && <BundleBadge />}
                       </span>
-                      <span className="font-medium text-gray-900 dark:text-gray-100 shrink-0">
+                      <span className="font-medium text-foreground shrink-0">
                         Rp{item.totalPrice.toLocaleString()}
                       </span>
                     </div>
                   ))}
-                  <div className="border-t border-gray-100 dark:border-gray-700 pt-3 flex justify-between font-bold">
-                    <span className="text-gray-900 dark:text-gray-100">Total</span>
+                  <div className="border-t border-border pt-3 flex justify-between font-bold">
+                    <span className="text-foreground">Total</span>
                     <span className="text-primary">
                       Rp{order.total.toLocaleString()}
                     </span>
@@ -305,17 +305,17 @@ const OrderHistoryPage: React.FC = () => {
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page <= 1}
-                className="flex items-center gap-1 px-4 py-2 rounded-full bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 text-gray-600 dark:text-gray-400 text-sm font-medium disabled:opacity-30"
+                className="flex items-center gap-1 px-4 py-2 rounded-full bg-card border border-border text-foreground/80 text-sm font-medium disabled:opacity-30"
               >
                 <ChevronLeft size={16} /> Sebelumnya
               </button>
-              <span className="text-sm text-gray-500 dark:text-gray-400">
+              <span className="text-sm text-muted-foreground">
                 Halaman {page} dari {totalPages}
               </span>
               <button
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page >= totalPages}
-                className="flex items-center gap-1 px-4 py-2 rounded-full bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 text-gray-600 dark:text-gray-400 text-sm font-medium disabled:opacity-30"
+                className="flex items-center gap-1 px-4 py-2 rounded-full bg-card border border-border text-foreground/80 text-sm font-medium disabled:opacity-30"
               >
                 Selanjutnya <ChevronRight size={16} />
               </button>

@@ -37,11 +37,11 @@ const PriceChangeDialog: React.FC<PriceChangeDialogProps> = ({
       aria-label="Konfirmasi perubahan harga"
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 p-4"
     >
-      <div className="w-full max-w-md bg-white dark:bg-gray-800 rounded-3xl shadow-2xl p-6 space-y-4">
-        <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">
+      <div className="w-full max-w-md bg-card rounded-3xl shadow-2xl p-6 space-y-4">
+        <h2 className="text-lg font-bold text-foreground">
           Harga berubah
         </h2>
-        <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+        <p className="text-sm text-foreground/80 leading-relaxed">
           {stale
             ? "Keranjang berubah setelah harga diperbarui. Silakan periksa kembali keranjang dan kirim ulang pesanan."
             : "Satu atau lebih harga berubah sejak kamu melihat menu. Periksa harga terbaru di bawah ini sebelum melanjutkan."}
@@ -50,18 +50,18 @@ const PriceChangeDialog: React.FC<PriceChangeDialogProps> = ({
           {changes.map((change, i) => (
             <li
               key={`${change.name}-${i}`}
-              className="flex items-center justify-between gap-3 bg-gray-50 dark:bg-gray-700/50 rounded-2xl px-4 py-3"
+              className="flex items-center justify-between gap-3 bg-muted rounded-2xl px-4 py-3"
             >
               <div className="min-w-0">
-                <p className="font-bold text-sm text-gray-900 dark:text-gray-100 truncate">
+                <p className="font-bold text-sm text-foreground truncate">
                   {change.name}
                 </p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">
+                <p className="text-xs text-muted-foreground">
                   {change.quantity}x
                 </p>
               </div>
               <div className="text-right shrink-0">
-                <p className="text-xs text-gray-400 dark:text-gray-500 line-through">
+                <p className="text-xs text-muted-foreground line-through">
                   Rp{change.expectedPrice.toLocaleString()}
                 </p>
                 <p className="font-bold text-sm text-primary">
@@ -75,7 +75,7 @@ const PriceChangeDialog: React.FC<PriceChangeDialogProps> = ({
           <button
             type="button"
             onClick={onDecline}
-            className="flex-1 px-4 py-3 rounded-2xl font-bold text-sm border-2 border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-300"
+            className="flex-1 px-4 py-3 rounded-2xl font-bold text-sm border-2 border-border text-foreground/80"
           >
             Batal
           </button>

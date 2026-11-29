@@ -37,16 +37,16 @@ class ErrorBoundary extends React.Component<
         return this.props.fallback;
       }
       return (
-        <div className="min-h-screen bg-secondary dark:bg-gray-900 flex items-center justify-center p-6">
+        <div className="min-h-screen bg-secondary flex items-center justify-center p-6">
           <div className="text-center space-y-6 max-w-sm">
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-red-100 dark:bg-red-900/30">
               <span className="text-4xl">⚠️</span>
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+              <h1 className="text-2xl font-bold text-foreground">
                 Ups, ada error!
               </h1>
-              <p className="text-gray-500 dark:text-gray-400 text-sm mt-2">
+              <p className="text-muted-foreground text-sm mt-2">
                 Terjadi kesalahan yang tidak terduga. Coba refresh halaman ya.
               </p>
             </div>
@@ -59,7 +59,7 @@ class ErrorBoundary extends React.Component<
               </button>
               <button
                 onClick={() => window.location.reload()}
-                className="bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-8 py-3 rounded-2xl font-bold"
+                className="bg-muted text-foreground/80 px-8 py-3 rounded-2xl font-bold"
               >
                 Refresh Halaman
               </button>

@@ -116,7 +116,7 @@ const CallWaiterButton: React.FC<CallWaiterButtonProps> = ({ orderId: orderIdPro
         {submitting ? 'Mengirim...' : 'Pilih Permintaan'}
       </button>
       {showMenu && (
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-3 space-y-3 border border-gray-100 dark:border-gray-700">
+        <div className="bg-card rounded-2xl shadow-xl p-3 space-y-3 border border-border">
           <div className="grid grid-cols-2 gap-2">
             {waiterRequestTypes.map((t) => (
               <button
@@ -126,7 +126,7 @@ const CallWaiterButton: React.FC<CallWaiterButtonProps> = ({ orderId: orderIdPro
                 className={`w-full text-left px-3 py-3 rounded-xl text-sm font-medium border transition-colors disabled:opacity-50 ${
                   selectedType === t.key
                     ? 'bg-primary/10 text-primary border-primary/40'
-                    : 'text-gray-700 dark:text-gray-300 border-gray-100 dark:border-gray-700 hover:bg-primary/5'
+                    : 'text-foreground/80 border-border hover:bg-primary/5'
                 }`}
               >
                 <span className="mr-1.5">{t.icon}</span>
@@ -142,7 +142,7 @@ const CallWaiterButton: React.FC<CallWaiterButtonProps> = ({ orderId: orderIdPro
               rows={2}
               maxLength={FIELD_LIMITS.DESCRIPTION}
               aria-describedby={notesCounterId}
-              className={`w-full px-3 py-2.5 rounded-xl text-sm bg-gray-50 dark:bg-gray-700/50 border ${limitBorder(notes, FIELD_LIMITS.DESCRIPTION, 'border-gray-100 dark:border-gray-700 focus:ring-primary/40')} text-gray-700 dark:text-gray-300 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:ring-2`}
+              className={`w-full px-3 py-2.5 rounded-xl text-sm bg-muted border ${limitBorder(notes, FIELD_LIMITS.DESCRIPTION, 'border-border focus:ring-primary/40')} text-foreground/80 placeholder:text-muted-foreground focus:outline-none focus:ring-2`}
             />
             <LengthCounter id={notesCounterId} length={notes.length} max={FIELD_LIMITS.DESCRIPTION} />
           </div>
