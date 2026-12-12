@@ -171,12 +171,12 @@ const ProductQuickPreview: React.FC<ProductQuickPreviewProps> = ({
                   Estimasi {product.estimatedTime} menit
                 </span>
                 {lowStock && (
-                  <span className="bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 px-3 py-1.5 rounded-full font-semibold">
+                  <span className="bg-destructive/15  text-destructive  px-3 py-1.5 rounded-full font-semibold">
                     Sisa {product.stock}
                   </span>
                 )}
                 {product.isVegetarian && (
-                  <span className="bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 px-3 py-1.5 rounded-full font-semibold">
+                  <span className="bg-success/15  text-success  px-3 py-1.5 rounded-full font-semibold">
                     Vegetarian
                   </span>
                 )}

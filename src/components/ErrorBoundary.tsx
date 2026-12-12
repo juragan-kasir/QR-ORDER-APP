@@ -39,7 +39,7 @@ class ErrorBoundary extends React.Component<
       return (
         <div className="min-h-screen bg-secondary flex items-center justify-center p-6">
           <div className="text-center space-y-6 max-w-sm">
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-red-100 dark:bg-red-900/30">
+            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-destructive/15 ">
               <span className="text-4xl">⚠️</span>
             </div>
             <div>

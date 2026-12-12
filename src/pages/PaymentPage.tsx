@@ -107,8 +107,8 @@ const PaymentPage: React.FC = () => {
   if (success) {
     return (
       <div className="text-center py-20 space-y-6">
-        <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-green-100 dark:bg-green-900/30 mb-2">
-          <PartyPopper size={48} className="text-green-500" />
+        <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-success/15  mb-2">
+          <PartyPopper size={48} className="text-success" />
         </div>
         <h2 className="text-2xl font-bold text-foreground">
           Pesanan Berhasil!
@@ -119,7 +119,7 @@ const PaymentPage: React.FC = () => {
         <p className="text-muted-foreground">
           Pesananmu sedang diproses. Tunggu ya!
         </p>
-        <p className="text-sm font-medium text-amber-700 dark:text-amber-400">
+        <p className="text-sm font-medium text-warning ">
           Pesanan ini belum dibayar — tunjukkan nomor pesanan dan bayar di kasir.
         </p>
 
@@ -158,7 +158,7 @@ const PaymentPage: React.FC = () => {
             {(confirmedOrder.discount ?? 0) > 0 && (
               <div className="flex justify-between items-center">
                 <span className="text-muted-foreground text-sm">Diskon</span>
-                <span className="font-medium text-green-600 dark:text-green-400">
+                <span className="font-medium text-success ">
                   −Rp{(confirmedOrder.discount ?? 0).toLocaleString()}
                 </span>
               </div>
@@ -451,12 +451,12 @@ const PaymentPage: React.FC = () => {
         <div
           role="alert"
           data-testid="order-already-recorded"
-          className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-2xl p-4 space-y-3"
+          className="bg-warning/10  border border-warning/30  rounded-2xl p-4 space-y-3"
         >
-          <p className="text-amber-800 dark:text-amber-200 text-sm font-bold">
+          <p className="text-warning  text-sm font-bold">
             Pesanan ini sudah tercatat
           </p>
-          <p className="text-amber-700 dark:text-amber-300 text-sm">
+          <p className="text-warning  text-sm">
             Pesanan untuk keranjang ini sudah diterima sebelumnya, jadi tidak dikirim lagi. Lihat
             statusnya di halaman Pesanan, atau panggil pelayan bila perlu bantuan.
           </p>
@@ -471,8 +471,8 @@ const PaymentPage: React.FC = () => {
       )}
 
       {paymentError && (
-        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-2xl p-4">
-          <p className="text-red-600 dark:text-red-400 text-sm font-medium">
+        <div className="bg-destructive/10  border border-destructive/30  rounded-2xl p-4">
+          <p className="text-destructive  text-sm font-medium">
             {paymentError}
           </p>
         </div>
@@ -482,14 +482,14 @@ const PaymentPage: React.FC = () => {
           with an explicit message — the summary below never presents a
           zero-tax total as final, and the pay button stays disabled. */}
       {configError && (
-        <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-2xl p-4 space-y-3">
-          <p className="text-amber-700 dark:text-amber-300 text-sm font-medium">
+        <div className="bg-warning/10  border border-warning/30  rounded-2xl p-4 space-y-3">
+          <p className="text-warning  text-sm font-medium">
             {configError}
           </p>
           <button
             type="button"
             onClick={refetchConfig}
-            className="px-4 py-2 rounded-xl font-bold text-sm bg-card border border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300"
+            className="px-4 py-2 rounded-xl font-bold text-sm bg-card border border-warning/30  text-warning "
           >
             Coba lagi
           </button>
@@ -531,8 +531,8 @@ const PaymentPage: React.FC = () => {
           </div>
           {discountLines.map((line) => (
             <div key={line.campaignId} className="flex justify-between text-sm">
-              <span className="text-green-600 dark:text-green-400">{line.name}</span>
-              <span className="text-green-600 dark:text-green-400">
+              <span className="text-success ">{line.name}</span>
+              <span className="text-success ">
                 −Rp{line.amount.toLocaleString()}
               </span>
             </div>

@@ -196,9 +196,9 @@ const OrderHistoryPage: React.FC = () => {
       </div>
 
       {reorderError && (
-        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-2xl p-4 flex items-start gap-3">
-          <AlertTriangle size={18} className="text-red-500 shrink-0 mt-0.5" />
-          <p className="text-sm text-red-700 dark:text-red-300">{reorderError}</p>
+        <div className="bg-destructive/10  border border-destructive/30  rounded-2xl p-4 flex items-start gap-3">
+          <AlertTriangle size={18} className="text-destructive shrink-0 mt-0.5" />
+          <p className="text-sm text-destructive ">{reorderError}</p>
         </div>
       )}
 

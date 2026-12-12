@@ -72,7 +72,7 @@ const CartPage: React.FC = () => {
         </h2>
         <button
           onClick={() => setShowClearConfirm(true)}
-          className="text-sm text-red-500 font-medium hover:text-red-600 px-3 py-1.5 rounded-full hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+          className="text-sm text-destructive font-medium hover:text-destructive px-3 py-1.5 rounded-full hover:bg-destructive/10  transition-colors"
         >
           Kosongkan
         </button>
@@ -117,7 +117,7 @@ const CartPage: React.FC = () => {
                   clearCart();
                   setShowClearConfirm(false);
                 }}
-                className="flex-1 py-3 rounded-2xl font-bold text-sm bg-red-500 text-white hover:bg-red-600 transition-colors"
+                className="flex-1 py-3 rounded-2xl font-bold text-sm bg-destructive text-white hover:bg-destructive/90 transition-colors"
               >
                 Ya, Hapus
               </button>
@@ -218,7 +218,7 @@ const CartPage: React.FC = () => {
               <button
                 onClick={() => removeItem(item.id)}
                 aria-label="Hapus item"
-                className="w-10 h-10 flex items-center justify-center rounded-full text-muted-foreground/70 ml-2 hover:text-red-500 transition-colors"
+                className="w-10 h-10 flex items-center justify-center rounded-full text-muted-foreground/70 ml-2 hover:text-destructive transition-colors"
               >
                 <Trash2 size={16} />
               </button>

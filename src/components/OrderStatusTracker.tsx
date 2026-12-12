@@ -39,14 +39,14 @@ const OrderStatusTracker: React.FC<OrderStatusTrackerProps> = ({
 
     return (
       <div
-        className={`${compact ? 'py-4 px-5' : 'p-6'} bg-red-50/70 dark:bg-red-950/20 rounded-3xl border border-red-200 dark:border-red-900/40 text-center space-y-2`}
+        className={`${compact ? 'py-4 px-5' : 'p-6'} bg-destructive/10  rounded-3xl border border-destructive/30  text-center space-y-2`}
       >
         <div className="inline-flex p-3 rounded-full bg-destructive text-white shadow-md shadow-destructive/20">
           <NegativeIcon size={compact ? 22 : 28} />
         </div>
         <div>
           <h4 className="font-bold text-sm text-destructive">{label}</h4>
-          <p className="text-xs text-red-600/80 dark:text-red-400/80 mt-0.5">{subtext}</p>
+          <p className="text-xs text-destructive/80  mt-0.5">{subtext}</p>
         </div>
       </div>
     );
