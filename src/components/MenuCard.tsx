@@ -81,7 +81,7 @@ const MenuCard: React.FC<MenuCardProps> = ({ product }) => {
           </span>
         )}
         {product.stock <= 5 && product.stock > 0 && (
-          <span className="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+          <span className="absolute top-3 right-3 bg-destructive text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
             Sisa {product.stock}
           </span>
         )}
@@ -126,9 +126,9 @@ const MenuCard: React.FC<MenuCardProps> = ({ product }) => {
               aria-label={needsCustomization ? 'Pilih opsi' : 'Tambahkan'}
               className={`p-2.5 rounded-full transition-all shadow-sm ${
                 addStatus === 'added'
-                  ? 'bg-green-500 text-white'
+                  ? 'bg-success text-white'
                   : addStatus === 'limit'
-                    ? 'bg-red-500 text-white'
+                    ? 'bg-destructive text-white'
                     : 'bg-primary/10 text-primary hover:bg-primary hover:text-white'
               }`}
             >
@@ -145,7 +145,7 @@ const MenuCard: React.FC<MenuCardProps> = ({ product }) => {
           )}
         </div>
         {addStatus === 'limit' && (
-          <p className="text-[11px] text-red-500 font-medium -mt-1">
+          <p className="text-[11px] text-destructive font-medium -mt-1">
             Jumlah maksimum di keranjang sudah tercapai.
           </p>
         )}

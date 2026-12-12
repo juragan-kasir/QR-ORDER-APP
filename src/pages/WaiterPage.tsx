@@ -16,12 +16,12 @@ const statusStyle: Record<string, { badge: string; label: string }> = {
     label: "Pelayan menuju meja",
   },
   Rejected: {
-    badge: "bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400",
+    badge: "bg-destructive/15  text-destructive ",
     label: "Tidak bisa dipenuhi",
   },
   Done: {
     badge:
-      "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400",
+      "bg-success/15  text-success ",
     label: "Selesai",
   },
 };
@@ -105,8 +105,8 @@ const WaiterPage: React.FC = () => {
       </div>
 
       {loadError && (
-        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-2xl p-4 flex items-center justify-between gap-3">
-          <p className="text-sm text-red-700 dark:text-red-300">{loadError}</p>
+        <div className="bg-destructive/10  border border-destructive/30  rounded-2xl p-4 flex items-center justify-between gap-3">
+          <p className="text-sm text-destructive ">{loadError}</p>
           <button
             onClick={() => setReloadKey((k) => k + 1)}
             className="shrink-0 text-xs font-bold text-primary bg-primary/10 px-3 py-2 rounded-xl tap-scale"

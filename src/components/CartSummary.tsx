@@ -35,14 +35,14 @@ const CartSummary: React.FC<CartSummaryProps> = ({ showDetails = true }) => {
             <span className="text-foreground/80">Rp{base.toLocaleString()}</span>
           </div>
           {configError ? (
-            <div className="space-y-2 rounded-2xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 p-3">
-              <p className="text-xs font-medium text-amber-700 dark:text-amber-300">
+            <div className="space-y-2 rounded-2xl bg-warning/10  border border-warning/30  p-3">
+              <p className="text-xs font-medium text-warning ">
                 {configError}
               </p>
               <button
                 type="button"
                 onClick={refetchConfig}
-                className="px-3 py-1.5 rounded-xl font-bold text-xs bg-card border border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300"
+                className="px-3 py-1.5 rounded-xl font-bold text-xs bg-card border border-warning/30  text-warning "
               >
                 Coba lagi
               </button>

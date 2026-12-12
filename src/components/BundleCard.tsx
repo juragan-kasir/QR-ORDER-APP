@@ -47,7 +47,7 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
             Bundle
           </span>
           {bundle.discountAmount > 0 && (
-            <span className="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+            <span className="absolute top-3 right-3 bg-destructive text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
               Hemat Rp{bundle.discountAmount.toLocaleString()}
             </span>
           )}

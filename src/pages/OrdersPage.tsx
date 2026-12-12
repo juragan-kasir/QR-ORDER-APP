@@ -11,17 +11,17 @@ import { orderListLabel } from "../utils/orderNumber";
 
 function statusBadgeClass(status: string) {
   if (status === "Ditolak" || status === "Dibatalkan")
-    return "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300";
+    return "bg-destructive/15 text-destructive  ";
   if (status === "Kedaluwarsa")
     return "bg-muted text-muted-foreground";
   if (status === "Menunggu Konfirmasi")
-    return "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300";
+    return "bg-warning/15 text-warning  ";
   if (status === "Sedang Dimasak" || status === "Diproses")
     return "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300";
   if (status === "Siap Diantar")
     return "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300";
   if (status === "Sudah Diantar")
-    return "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300";
+    return "bg-success/15 text-success  ";
   return "bg-primary/10 text-primary";
 }
 
@@ -66,7 +66,7 @@ function isOrderActive(o: { status: string; paymentStatus?: string }): boolean {
 function paymentBadgeClass(paymentStatus?: string): string {
   if (paymentStatus === "paid")
     return "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300";
-  return "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300";
+  return "bg-warning/15 text-warning  ";
 }
 
 function paymentBadgeLabel(paymentStatus?: string): string {

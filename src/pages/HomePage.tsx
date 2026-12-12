@@ -153,7 +153,7 @@ const HomePage: React.FC = () => {
       {config.storeIsOpen === false && (
         <div
           role="status"
-          className="bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200 text-sm px-4 py-3 rounded-2xl font-medium flex items-start gap-2"
+          className="bg-warning/10 text-warning text-sm px-4 py-3 rounded-2xl font-medium flex items-start gap-2"
         >
           <Clock size={16} className="mt-0.5 shrink-0" />
           <span>

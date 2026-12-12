@@ -425,7 +425,7 @@ const ProductDetailPage: React.FC = () => {
             ⏱ Estimasi {product.estimatedTime} menit
           </span>
           <span
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full ${product.stock > 0 ? "bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400" : "bg-red-50 dark:bg-red-900/20 text-red-500"}`}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full ${product.stock > 0 ? "bg-success/10  text-success " : "bg-destructive/10  text-destructive"}`}
           >
             {product.stock > 0
               ? product.madeToOrder

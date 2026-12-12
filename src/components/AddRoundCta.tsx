@@ -26,7 +26,7 @@ const AddRoundCta: React.FC<{ target: AddRoundTarget; onDone: () => void }> = ({
         Menu ini ditambahkan ke pesanan #{target.orderNumber} dan dibayar bersama di kasir.
       </p>
       {error && (
-        <p role="alert" className="text-sm text-red-600 dark:text-red-400 text-center">
+        <p role="alert" className="text-sm text-destructive  text-center">
           {error}
         </p>
       )}
