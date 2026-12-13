@@ -41,7 +41,7 @@ const OrderStatusTracker: React.FC<OrderStatusTrackerProps> = ({
       <div
         className={`${compact ? 'py-4 px-5' : 'p-6'} bg-destructive/10  rounded-3xl border border-destructive/30  text-center space-y-2`}
       >
-        <div className="inline-flex p-3 rounded-full bg-destructive text-white shadow-md shadow-destructive/20">
+        <div className="inline-flex p-3 rounded-full bg-destructive text-destructive-foreground shadow-md shadow-destructive/20">
           <NegativeIcon size={compact ? 22 : 28} />
         </div>
         <div>
