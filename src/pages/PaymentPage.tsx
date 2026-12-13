@@ -23,6 +23,7 @@ import PriceChangeDialog from "../components/PriceChangeDialog";
 import { ApiError } from "../services/apiClient";
 import { invalidateCustomerMenu } from "../services/productService";
 import { bareTableDesignator } from "../utils/tableDisplay";
+import { useTableLabel } from "../hooks/useTableLabel";
 import { cartSignature, getAttemptKey, clearAttemptKey } from "../utils/attemptKey";
 import { getDinerSession } from "../utils/dinerSession";
 
@@ -35,6 +36,16 @@ const PaymentPage: React.FC = () => {
   const startAddRound = useOrderStore((state) => state.startAddRound);
   const { data: checkoutData, clearCheckoutData } = useCheckoutStore();
   const store = searchParams.get("store");
+  // E-38: the summary shows the table NAME from the backend ("E1"), not
+  // the raw id from the QR URL. The id stays as a fallback while loading
+  // or if the label cannot be fetched.
+  const urlTable = searchParams.get("table");
+  const { label: tableLabel } = useTableLabel(store, urlTable || null);
+  const displayTable =
+    bareTableDesignator(tableLabel) ??
+    bareTableDesignator(urlTable) ??
+    urlTable ??
+    "-";
   const {
     config,
     loading: configLoading,
@@ -139,7 +150,7 @@ const PaymentPage: React.FC = () => {
                   Meja
                 </span>
                 <span className="font-medium text-foreground">
-                  {bareTableDesignator(confirmedOrder.tableNumber) ?? confirmedOrder.tableNumber}
+                  {displayTable}
                 </span>
               </div>
             )}
@@ -236,7 +247,7 @@ const PaymentPage: React.FC = () => {
     );
   }
 
-  const { tableNumber, customerName } = checkoutData;
+  const { customerName } = checkoutData;
   // Derived from the live cart, not the subtotal snapshotted at checkout —
   // the submitted order payload below is also built from the live cart, so
   // this keeps what the customer is shown in sync with what they're
@@ -337,6 +348,16 @@ const PaymentPage: React.FC = () => {
       ) {
         setPaymentError(
           "Meja ini masih memiliki pesanan aktif. Selesaikan atau bayar pesanan yang berjalan dulu, atau panggil pelayan untuk bantuan.",
+        );
+        return false;
+      }
+      // E-40: no response means the order may or may not have reached the
+      // server. The attempt key and cart are kept, so pressing the button
+      // again reuses the same key and cannot double-charge. Never show the
+      // raw transport text ("Network Error").
+      if (err instanceof ApiError && err.status === 0) {
+        setPaymentError(
+          "Koneksi terputus. Pesananmu belum pasti terkirim. Tekan Buat Pesanan lagi, tidak akan dobel.",
         );
         return false;
       }
@@ -511,7 +532,7 @@ const PaymentPage: React.FC = () => {
         <div className="flex justify-between text-sm">
           <span className="text-muted-foreground">Meja</span>
           <span className="font-medium text-foreground">
-            {bareTableDesignator(tableNumber) ?? tableNumber}
+            {displayTable}
           </span>
         </div>
         {customerName && (

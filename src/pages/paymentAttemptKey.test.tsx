@@ -119,12 +119,14 @@ describe("PaymentPage attempt key — scenario 4: success cleanup", () => {
 });
 
 describe("PaymentPage attempt key — scenario 5: failure retention", () => {
+  const networkCopy =
+    "Koneksi terputus. Pesananmu belum pasti terkirim. Tekan Buat Pesanan lagi, tidak akan dobel.";
   test.each([
-    ["a network failure", new ApiError("Tidak dapat terhubung ke server.", 0)],
-    ["a timeout", new ApiError("Koneksi timeout. Periksa jaringan dan coba lagi.", 0)],
-    ["a 5xx", new ApiError("Internal Server Error", 500)],
-    ["a refusal (400)", new ApiError("Produk tidak tersedia", 400)],
-  ])("%s keeps the key, and the retry of the same cart reuses it", async (_label, error) => {
+    ["a network failure", new ApiError("Network Error", 0), networkCopy],
+    ["a timeout", new ApiError("Koneksi timeout. Periksa jaringan dan coba lagi.", 0), networkCopy],
+    ["a 5xx", new ApiError("Internal Server Error", 500), "Internal Server Error"],
+    ["a refusal (400)", new ApiError("Produk tidak tersedia", 400), "Produk tidak tersedia"],
+  ])("%s keeps the key, and the retry of the same cart reuses it", async (_label, error, shown) => {
     renderPage();
     mockedCreate.mockRejectedValueOnce(error);
     const user = userEvent.setup();
@@ -132,7 +134,7 @@ describe("PaymentPage attempt key — scenario 5: failure retention", () => {
 
     await waitFor(() => expect(mockedCreate).toHaveBeenCalledTimes(1));
     const first = sentKey(0);
-    expect(await screen.findByText(error.message)).toBeInTheDocument();
+    expect(await screen.findByText(shown)).toBeInTheDocument();
     const stored = storedAttemptKeys();
     expect(stored).toHaveLength(1);
     expect(sessionStorage.getItem(stored[0])).toBe(first);
