@@ -84,7 +84,20 @@ export function toApiError(error: {
   if (error.code === "ECONNABORTED") {
     return new ApiError("Koneksi timeout. Periksa jaringan dan coba lagi.", 0);
   }
-  return new ApiError(error.message || "Tidak dapat terhubung ke server.", 0);
+  // E-40: transport failures must never surface the axios/browser text
+  // ("Network Error", "Failed to fetch"). A customer-facing Indonesian
+  // fallback is used instead; callers may refine it (e.g. the order submit
+  // copy that explains a retry cannot double-charge).
+  const raw = error.message?.trim();
+  if (!raw) return new ApiError("Tidak dapat terhubung ke server.", 0);
+  const transportNoise =
+    /^(Network Error|Failed to fetch|Load failed|The network connection was lost|timeout of .+ exceeded|Request failed with status code)/i.test(
+      raw,
+    );
+  return new ApiError(
+    transportNoise ? "Tidak dapat terhubung ke server." : raw,
+    0,
+  );
 }
 
 apiClient.interceptors.response.use(

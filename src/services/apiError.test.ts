@@ -71,6 +71,14 @@ describe("toApiError — 409 PRICE_CHANGED mapping", () => {
     expect(err.status).toBe(0);
     expect(err.data).toBeUndefined();
   });
+
+  test("E-40: raw transport text never becomes the customer message", () => {
+    for (const message of ["Network Error", "Failed to fetch", "Load failed"]) {
+      const err = toApiError({ message });
+      expect(err.status).toBe(0);
+      expect(err.message).toBe("Tidak dapat terhubung ke server.");
+    }
+  });
 });
 
 describe("createCustomerOrder — error passthrough (DR-11)", () => {
