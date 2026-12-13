@@ -117,7 +117,7 @@ const CartPage: React.FC = () => {
                   clearCart();
                   setShowClearConfirm(false);
                 }}
-                className="flex-1 py-3 rounded-2xl font-bold text-sm bg-destructive text-white hover:bg-destructive/90 transition-colors"
+                className="flex-1 py-3 rounded-2xl font-bold text-sm bg-destructive text-destructive-foreground hover:bg-destructive/90 transition-colors"
               >
                 Ya, Hapus
               </button>

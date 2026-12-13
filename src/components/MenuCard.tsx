@@ -81,7 +81,7 @@ const MenuCard: React.FC<MenuCardProps> = ({ product }) => {
           </span>
         )}
         {product.stock <= 5 && product.stock > 0 && (
-          <span className="absolute top-3 right-3 bg-destructive text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+          <span className="absolute top-3 right-3 bg-destructive text-destructive-foreground text-xs font-bold px-3 py-1 rounded-full shadow-sm">
             Sisa {product.stock}
           </span>
         )}
@@ -126,9 +126,9 @@ const MenuCard: React.FC<MenuCardProps> = ({ product }) => {
               aria-label={needsCustomization ? 'Pilih opsi' : 'Tambahkan'}
               className={`p-2.5 rounded-full transition-all shadow-sm ${
                 addStatus === 'added'
-                  ? 'bg-success text-white'
+                  ? 'bg-success text-success-foreground'
                   : addStatus === 'limit'
-                    ? 'bg-destructive text-white'
+                    ? 'bg-destructive text-destructive-foreground'
                     : 'bg-primary/10 text-primary hover:bg-primary hover:text-white'
               }`}
             >
