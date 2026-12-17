@@ -4,6 +4,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { Trash2, ShoppingBag } from "lucide-react";
 import CartSummary from "../components/CartSummary";
 import BundleBadge from "../components/BundleBadge";
+import ProductImageFallback from "../components/ProductImageFallback";
 import { useDialogA11y } from "../hooks/useDialogA11y";
 import { useStoreConfig } from "../hooks/useStoreConfig";
 import { useTableLabel } from "../hooks/useTableLabel";
@@ -145,12 +146,21 @@ const CartPage: React.FC = () => {
             key={item.id}
             className="bg-card p-4 rounded-2xl flex items-center gap-4 border border-border shadow-sm"
           >
-            <img
-              src={item.image}
-              alt={item.name}
-              className="w-16 h-16 rounded-xl object-cover"
-              loading="lazy"
-            />
+            {item.image ? (
+              <img
+                src={item.image}
+                alt={item.name}
+                className="w-16 h-16 rounded-xl object-cover shrink-0"
+                loading="lazy"
+              />
+            ) : (
+              <ProductImageFallback
+                name={item.name}
+                category={item.category}
+                size="sm"
+                className="w-16 h-16 rounded-xl shrink-0"
+              />
+            )}
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5 min-w-0">
                 <h4 className="font-bold truncate text-foreground">

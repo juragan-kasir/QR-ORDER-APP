@@ -4,6 +4,7 @@ import type { Product } from '../types';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useCartStore } from '../store/useCartStore';
 import ProductQuickPreview from './ProductQuickPreview';
+import ProductImageFallback from './ProductImageFallback';
 import { hasCustomizationOptions } from '../utils/productCustomization';
 import { resolveDisplayPrice } from '../utils/resolveDisplayPrice';
 import { transformCloudinaryImage, PRODUCT_IMAGE_WIDTH_SMALL } from '../utils/cloudinaryImage';
@@ -68,12 +69,20 @@ const MenuCard: React.FC<MenuCardProps> = ({ product }) => {
       className="bg-card rounded-3xl shadow-sm dark:shadow-gray-900/30 overflow-hidden tap-scale cursor-pointer border border-border transition-colors"
     >
       <div className="relative">
-        <img
-          src={transformCloudinaryImage(product.image, PRODUCT_IMAGE_WIDTH_SMALL)}
-          alt={product.name}
-          className="w-full h-44 object-cover"
-          loading="lazy"
-        />
+        {product.image ? (
+          <img
+            src={transformCloudinaryImage(product.image, PRODUCT_IMAGE_WIDTH_SMALL)}
+            alt={product.name}
+            className="w-full h-44 object-cover"
+            loading="lazy"
+          />
+        ) : (
+          <ProductImageFallback
+            name={product.name}
+            category={product.category}
+            className="w-full h-44"
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
         {product.isPromo && (
           <span className="absolute top-3 left-3 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">

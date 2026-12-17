@@ -6,6 +6,7 @@ import type { Product } from "../types";
 import { hasCustomizationOptions } from "../utils/productCustomization";
 import { resolveDisplayPrice } from "../utils/resolveDisplayPrice";
 import { useDialogA11y } from "../hooks/useDialogA11y";
+import ProductImageFallback from "./ProductImageFallback";
 import { transformCloudinaryImage, PRODUCT_IMAGE_WIDTH_SMALL } from "../utils/cloudinaryImage";
 
 interface ProductQuickPreviewProps {
@@ -37,9 +38,18 @@ const ProductQuickPreview: React.FC<ProductQuickPreviewProps> = ({
   const titleId = React.useId();
   const panelRef = useDialogA11y<HTMLDivElement>(open, onClose);
 
-  const galleryImages =
-    product.images.length > 0 ? product.images : [product.image];
-  const safeIndex = Math.min(activeImage, galleryImages.length - 1);
+  const galleryImages = (
+    product.images.length > 0
+      ? product.images
+      : product.image
+        ? [product.image]
+        : []
+  ).filter(Boolean);
+  const safeIndex =
+    galleryImages.length > 0
+      ? Math.min(activeImage, galleryImages.length - 1)
+      : 0;
+  const activeImageSrc = galleryImages[safeIndex];
 
   return createPortal(
     <AnimatePresence>
@@ -75,11 +85,20 @@ const ProductQuickPreview: React.FC<ProductQuickPreviewProps> = ({
             className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-card rounded-t-3xl sm:rounded-3xl shadow-2xl outline-none"
           >
             <div className="relative">
-              <img
-                src={transformCloudinaryImage(galleryImages.at(safeIndex), PRODUCT_IMAGE_WIDTH_SMALL)}
-                alt={product.name}
-                className="w-full h-60 sm:h-64 object-cover"
-              />
+              {activeImageSrc ? (
+                <img
+                  src={transformCloudinaryImage(activeImageSrc, PRODUCT_IMAGE_WIDTH_SMALL)}
+                  alt={product.name}
+                  className="w-full h-60 sm:h-64 object-cover"
+                />
+              ) : (
+                <ProductImageFallback
+                  name={product.name}
+                  category={product.category}
+                  size="lg"
+                  className="w-full h-60 sm:h-64"
+                />
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
               {product.isPromo && (
                 <span className="absolute top-3 left-3 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
