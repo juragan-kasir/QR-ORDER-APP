@@ -6,10 +6,10 @@
 // appropriately-sized asset instead of the original. Width-only sizing is
 // used (no crop) so the existing `object-cover` CSS at each call site keeps
 // producing the exact same visual crop it already does today, just from a
-// smaller source image. Any URL that isn't Cloudinary-hosted (the
-// hardcoded stock-photo fallback, a future provider) is returned
-// unchanged, and a URL that already carries a Cloudinary transformation
-// segment is also returned unchanged rather than double-transformed.
+// smaller source image. Any URL that isn't Cloudinary-hosted (a future
+// provider) is returned unchanged, and a URL that already carries a
+// Cloudinary transformation segment is also returned unchanged rather than
+// double-transformed.
 
 // Small surface: MenuCard's grid image, ProductQuickPreview's gallery
 // image and thumbnail strip, ProductDetailPage's thumbnail strip — all

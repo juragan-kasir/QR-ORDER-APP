@@ -65,7 +65,7 @@ export interface Product {
   // Retail R1: grosir breaks from the customer menu — from minQty units the
   // server charges that unit price instead of the catalog price.
   quantityBreaks?: QuantityBreak[];
-  image: string;
+  image: string | null;
   images: string[];
   category: Category;
   rating: number;
@@ -124,7 +124,7 @@ export interface CartItem {
   listBasePrice?: number;
   quantityBreaks?: QuantityBreak[];
   price: number;
-  image: string;
+  image: string | null;
   category: Category;
   quantity: number;
   customization?: CartItemCustomization;

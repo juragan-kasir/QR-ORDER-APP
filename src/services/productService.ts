@@ -1,4 +1,5 @@
 import apiClient, { ApiError } from "./apiClient";
+import { categoryIcon } from "../utils/categoryIcons";
 import type {
   Product,
   Category,
@@ -105,17 +106,6 @@ interface BackendCategory {
   updatedAt: string;
   deletedAt: string | null;
 }
-
-const CATEGORY_ICONS: ReadonlyArray<readonly [string, string]> = [
-  ["Makanan", "🍚"],
-  ["Minuman", "🥤"],
-  ["Dessert", "🍰"],
-  ["Snack", "🍟"],
-  ["Special", "⭐"],
-];
-
-const safeIcon = (catName: string): string =>
-  CATEGORY_ICONS.find(([key]) => key === catName)?.[1] ?? "🍽️";
 
 const CATEGORY_MAP: Record<string, Category> = {
   Makanan: "Makanan",
@@ -273,6 +263,8 @@ export function mapBackendProductToFrontend(
         .filter(Boolean)
     : [];
   const categoryName = bp.categoryData?.name || "Makanan";
+  const images = (bp.images ?? []).filter(Boolean);
+  if (images.length === 0 && bp.image) images.push(bp.image);
 
   return {
     id: String(bp.id),
@@ -283,11 +275,8 @@ export function mapBackendProductToFrontend(
     // resolution happens in resolveDisplayPrice, never here.
     effectivePrice: bp.effectivePrice ?? null,
     quantityBreaks: Array.isArray(bp.quantityBreaks) ? bp.quantityBreaks : [],
-    images: bp.images?.length ? bp.images : bp.image ? [bp.image] : [],
-    image:
-      bp.images?.[0] ||
-      bp.image ||
-      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=500&auto=format&fit=crop",
+    images,
+    image: images[0] || null,
     category: mapCategoryName(categoryName),
     rating: bp.averageRating ?? 0,
     reviewsCount: bp.totalReviews ?? bp.reviews?.length ?? 0,
@@ -352,7 +341,7 @@ async function fetchCustomerMenuFromApi(
       categoriesMap.set(catName, {
         id: catName,
         name: catName,
-        icon: cat.image || safeIcon(catName),
+        icon: cat.image || categoryIcon(catName),
       });
     });
 
@@ -362,7 +351,7 @@ async function fetchCustomerMenuFromApi(
         categoriesMap.set(catName, {
           id: catName,
           name: catName,
-          icon: safeIcon(catName),
+          icon: categoryIcon(catName),
         });
       }
       return mapBackendProductToFrontend(bp, storeId);

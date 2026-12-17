@@ -6,6 +6,7 @@ import { Package, X, Plus } from "lucide-react";
 import type { Bundle } from "../types";
 import { bundleToCartProduct } from "../utils/bundleToProduct";
 import { useDialogA11y } from "../hooks/useDialogA11y";
+import ProductImageFallback from "./ProductImageFallback";
 
 interface BundleCardProps {
   bundle: Bundle;
@@ -18,10 +19,7 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
   const closeDetail = () => setDetailOpen(false);
   const panelRef = useDialogA11y<HTMLDivElement>(detailOpen, closeDetail);
 
-  const firstItemImage =
-    bundle.image ||
-    bundle.items[0]?.productImage ||
-    "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=500&auto=format&fit=crop";
+  const firstItemImage = bundle.image || bundle.items[0]?.productImage || null;
 
   const handleAddToCart = (e?: React.MouseEvent) => {
     e?.stopPropagation();
@@ -36,12 +34,20 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
         className="bg-card rounded-3xl shadow-sm dark:shadow-gray-900/30 overflow-hidden tap-scale cursor-pointer border border-border transition-colors"
       >
         <div className="relative">
-          <img
-            src={firstItemImage}
-            alt={bundle.name}
-            className="w-full h-44 object-cover"
-            loading="lazy"
-          />
+          {firstItemImage ? (
+            <img
+              src={firstItemImage}
+              alt={bundle.name}
+              className="w-full h-44 object-cover"
+              loading="lazy"
+            />
+          ) : (
+            <ProductImageFallback
+              name={bundle.name}
+              category="Special"
+              className="w-full h-44"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
           <span className="absolute top-3 left-3 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
             Bundle
@@ -140,11 +146,20 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
                   className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-card rounded-t-3xl sm:rounded-3xl shadow-2xl outline-none"
                 >
                   <div className="relative">
-                    <img
-                      src={firstItemImage}
-                      alt={bundle.name}
-                      className="w-full h-56 sm:h-64 object-cover"
-                    />
+                    {firstItemImage ? (
+                      <img
+                        src={firstItemImage}
+                        alt={bundle.name}
+                        className="w-full h-56 sm:h-64 object-cover"
+                      />
+                    ) : (
+                      <ProductImageFallback
+                        name={bundle.name}
+                        category="Special"
+                        size="lg"
+                        className="w-full h-56 sm:h-64"
+                      />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                     <span className="absolute top-3 left-3 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
                       Bundle Spesial

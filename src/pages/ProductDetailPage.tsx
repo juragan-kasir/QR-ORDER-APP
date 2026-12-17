@@ -12,6 +12,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import CustomizationPanel from "../components/CustomizationPanel";
+import ProductImageFallback from "../components/ProductImageFallback";
 import { resolveDisplayPrice } from "../utils/resolveDisplayPrice";
 import Skeleton from "../components/Skeleton";
 import LengthCounter from "../components/LengthCounter";
@@ -72,10 +73,15 @@ const ProductDetailPage: React.FC = () => {
     if (carouselRef.current) carouselRef.current.scrollTo({ left: 0 });
   }, [product?.id]);
 
-  const galleryImages =
-    product && product.images.length > 0
-      ? product.images
-      : [];
+  const galleryImages = (
+    product
+      ? product.images.length > 0
+        ? product.images
+        : product.image
+          ? [product.image]
+          : []
+      : []
+  ).filter(Boolean);
   const safeIndex = Math.min(activeImage, galleryImages.length - 1);
 
   const scrollToIndex = (i: number) => {
@@ -308,15 +314,24 @@ const ProductDetailPage: React.FC = () => {
             onScroll={handleCarouselScroll}
             className="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            {galleryImages.map((src, i) => (
-              <img
-                key={`${src}-${i}`}
-                src={transformCloudinaryImage(src, PRODUCT_IMAGE_WIDTH_LARGE)}
-                alt={`${product.name} ${i + 1}`}
-                draggable={false}
-                className="w-full h-72 sm:h-96 object-cover shrink-0 snap-center"
+            {galleryImages.length > 0 ? (
+              galleryImages.map((src, i) => (
+                <img
+                  key={`${src}-${i}`}
+                  src={transformCloudinaryImage(src, PRODUCT_IMAGE_WIDTH_LARGE)}
+                  alt={`${product.name} ${i + 1}`}
+                  draggable={false}
+                  className="w-full h-72 sm:h-96 object-cover shrink-0 snap-center"
+                />
+              ))
+            ) : (
+              <ProductImageFallback
+                name={product.name}
+                category={product.category}
+                size="lg"
+                className="w-full h-72 sm:h-96 shrink-0 snap-center"
               />
-            ))}
+            )}
           </div>
           <button
             onClick={() => navigate(-1)}
