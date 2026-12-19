@@ -15,10 +15,12 @@ interface UseProductsResult {
   refetch: () => void;
 }
 
-export type MenuErrorKind = "not_found" | "network" | "other";
+// "closed" (DR-33): outlet milik usaha yang masa demonya sudah habis.
+export type MenuErrorKind = "not_found" | "network" | "closed" | "other";
 
 export const menuErrorKind = (err: unknown): MenuErrorKind => {
   if (err instanceof ApiError) {
+    if (err.status === 403 && err.code === "DEMO_EXPIRED") return "closed";
     if (err.status === 404 || err.status === 400) return "not_found";
     if (err.status === 0) return "network";
   }

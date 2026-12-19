@@ -12,7 +12,7 @@ import BundleCard from "../components/BundleCard";
 import PromoBanner from "../components/PromoBanner";
 import CategoryIcon from "../components/CategoryIcon";
 import Skeleton from "../components/Skeleton";
-import { Clock, QrCode, RefreshCw, UtensilsCrossed, WifiOff } from "lucide-react";
+import { Clock, QrCode, RefreshCw, Store, UtensilsCrossed, WifiOff } from "lucide-react";
 import type { Category } from "../types";
 
 const HomePage: React.FC = () => {
@@ -86,7 +86,14 @@ const HomePage: React.FC = () => {
   if (error) {
     // Bahasa pelanggan, bukan pesan teknis server.
     const screen =
-      errorKind === "not_found"
+      errorKind === "closed"
+        ? {
+            // DR-33 (BR-ORG-011): usaha demo yang masanya habis tidak menerima pesanan QR.
+            Icon: Store,
+            title: "Outlet sedang tidak menerima pesanan",
+            body: "Untuk sementara outlet ini belum bisa menerima pesanan lewat QR. Silakan pesan langsung ke kasir atau pelayan."
+          }
+        : errorKind === "not_found"
         ? {
             Icon: QrCode,
             title: "QR ini tidak dikenali",
@@ -110,12 +117,14 @@ const HomePage: React.FC = () => {
         </div>
         <h1 className="text-xl font-bold text-foreground">{screen.title}</h1>
         <p className="text-muted-foreground text-sm max-w-xs mx-auto">{screen.body}</p>
-        <button
-          onClick={() => refetch()}
-          className="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-2xl font-bold tap-scale shadow-lg shadow-primary/20"
-        >
-          <RefreshCw size={16} /> Muat Ulang
-        </button>
+        {errorKind !== "closed" && (
+          <button
+            onClick={() => refetch()}
+            className="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-2xl font-bold tap-scale shadow-lg shadow-primary/20"
+          >
+            <RefreshCw size={16} /> Muat Ulang
+          </button>
+        )}
       </div>
     );
   }
