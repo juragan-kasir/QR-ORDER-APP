@@ -7,9 +7,6 @@ import type { Product } from "../types";
 
 afterEach(cleanup);
 
-// NOTE: jsdom/Node formats with en-US grouping ("20,000"); production
-// browsers in Indonesia render "20.000". Tests assert both forms via regex.
-
 function productLike(overrides: Partial<Product> = {}): Product {
   return {
     id: "1",
@@ -43,17 +40,17 @@ function renderCard(product: Product) {
 describe("MenuCard — outlet price display (DR-11)", () => {
   test("shows the effective price when the backend resolved one", () => {
     renderCard(productLike({ price: 20000, effectivePrice: 25000 }));
-    expect(screen.getByText(/Rp25[.,]000/)).toBeInTheDocument();
+    expect(screen.getByText(/Rp 25\.000/)).toBeInTheDocument();
   });
 
   test("shows a zero effective price instead of the catalog price", () => {
     renderCard(productLike({ price: 20000, effectivePrice: 0 }));
-    expect(screen.getByText("Rp0")).toBeInTheDocument();
+    expect(screen.getByText("Rp 0")).toBeInTheDocument();
   });
 
   test("falls back to the catalog price when effective price is null", () => {
     renderCard(productLike({ price: 20000, effectivePrice: null }));
-    expect(screen.getByText(/Rp20[.,]000/)).toBeInTheDocument();
+    expect(screen.getByText(/Rp 20\.000/)).toBeInTheDocument();
   });
 });
 
@@ -69,7 +66,7 @@ describe("ProductQuickPreview — outlet price display (DR-11)", () => {
         />
       </MemoryRouter>,
     );
-    expect(screen.getByText(/Rp25[.,]000/)).toBeInTheDocument();
+    expect(screen.getByText(/Rp 25\.000/)).toBeInTheDocument();
   });
 
   test("shows a zero effective price instead of the catalog price", () => {
@@ -83,7 +80,7 @@ describe("ProductQuickPreview — outlet price display (DR-11)", () => {
         />
       </MemoryRouter>,
     );
-    expect(screen.getByText("Rp0")).toBeInTheDocument();
+    expect(screen.getByText("Rp 0")).toBeInTheDocument();
   });
 
   test("falls back to the catalog price when effective price is null", () => {
@@ -99,7 +96,7 @@ describe("ProductQuickPreview — outlet price display (DR-11)", () => {
           />
         </MemoryRouter>,
       );
-      expect(screen.getByText(/Rp20[.,]000/)).toBeInTheDocument();
+      expect(screen.getByText(/Rp 20\.000/)).toBeInTheDocument();
     } finally {
       vi.useRealTimers();
     }

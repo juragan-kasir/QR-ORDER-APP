@@ -2,6 +2,7 @@ import React, { useId } from 'react';
 import type { Product, Size, Spiciness } from '../types';
 import LengthCounter from './LengthCounter';
 import { FIELD_LIMITS, limitBorder } from '../utils/fieldLimits';
+import { formatRupiah } from "../lib/format";
 
 interface CustomizationPanelProps {
   product: Product;
@@ -77,7 +78,7 @@ const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
                   {choice.name}
                   {choice.price > 0 && (
                     <span className="ml-1 opacity-70">
-                      +Rp{choice.price.toLocaleString()}
+                      +{formatRupiah(choice.price)}
                     </span>
                   )}
                 </button>
@@ -130,7 +131,7 @@ const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
                 >
                   {addOn.name}
                   <span className="ml-1 opacity-70">
-                    +Rp{addOn.price.toLocaleString()}
+                    +{formatRupiah(addOn.price)}
                   </span>
                 </button>
               );

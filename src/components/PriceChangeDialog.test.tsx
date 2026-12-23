@@ -50,8 +50,8 @@ describe("PriceChangeDialog — Indonesian confirmation (DR-11)", () => {
       screen.getByRole("heading", { name: "Harga berubah" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Kopi")).toBeInTheDocument();
-    expect(screen.getByText(/Rp20[.,]000/)).toBeInTheDocument();
-    expect(screen.getByText(/Rp25[.,]000/)).toBeInTheDocument();
+    expect(screen.getByText(/Rp 20\.000/)).toBeInTheDocument();
+    expect(screen.getByText(/Rp 25\.000/)).toBeInTheDocument();
     expect(screen.getByText("Paket Hemat")).toBeInTheDocument();
   });
 

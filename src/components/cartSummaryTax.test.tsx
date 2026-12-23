@@ -62,7 +62,7 @@ describe("CartSummary — QR tax quote (DR-17)", () => {
     renderSummary("c1");
     expect(await screen.findByText(/pajak \(11%\)/i)).toBeTruthy();
     expect(screen.queryByText(/service/i)).toBeNull();
-    expect(screen.getByText("Rp22,200")).toBeTruthy();
+    expect(screen.getByText("Rp 22.200")).toBeTruthy();
   });
 
   test("shows a setup error instead of a zero-tax total when PPN is missing", async () => {
@@ -101,12 +101,12 @@ describe("CartSummary — QR tax quote (DR-17)", () => {
     });
     renderSummary("c4", false);
     expect(await screen.findByText("…")).toBeTruthy();
-    expect(screen.queryByText(/Rp[\d.,]+/)).toBeNull();
+    expect(screen.queryByText(/Rp\s?[\d.,]+/)).toBeNull();
   });
 
   test("compact summary shows its total with a valid quote", async () => {
     mockQuote(11, null);
     renderSummary("c5", false);
-    expect(await screen.findByText("Rp22,200")).toBeTruthy();
+    expect(await screen.findByText("Rp 22.200")).toBeTruthy();
   });
 });

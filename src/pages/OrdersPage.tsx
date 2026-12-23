@@ -8,6 +8,8 @@ import BundleBadge from "../components/BundleBadge";
 import { bareTableDesignator } from "../utils/tableDisplay";
 import { getDinerSession } from "../utils/dinerSession";
 import { orderListLabel } from "../utils/orderNumber";
+import { formatDateTime, formatRupiah } from "../lib/format";
+import { DEVICE_TIMEZONE } from "../lib/deviceTimezone";
 
 function statusBadgeClass(status: string) {
   if (status === "Ditolak" || status === "Dibatalkan")
@@ -264,7 +266,7 @@ const OrdersPage: React.FC = () => {
                       {item.bundleId && <BundleBadge />}
                     </span>
                     <span className="font-medium text-foreground shrink-0">
-                      Rp{item.totalPrice.toLocaleString()}
+                      {formatRupiah(item.totalPrice)}
                     </span>
                   </div>
                 ))}
@@ -273,12 +275,12 @@ const OrdersPage: React.FC = () => {
               <div className="border-t border-border pt-3 flex justify-between font-bold">
                 <span className="text-foreground">Total</span>
                 <span className="text-primary">
-                  Rp{order.total.toLocaleString()}
+                  {formatRupiah(order.total)}
                 </span>
               </div>
 
               <div className="text-xs text-muted-foreground">
-                {new Date(order.createdAt).toLocaleString("id-ID")}
+                {formatDateTime(order.createdAt, DEVICE_TIMEZONE)}
               </div>
             </div>
           </div>

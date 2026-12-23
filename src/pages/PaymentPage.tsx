@@ -26,6 +26,7 @@ import { bareTableDesignator } from "../utils/tableDisplay";
 import { useTableLabel } from "../hooks/useTableLabel";
 import { cartSignature, getAttemptKey, clearAttemptKey } from "../utils/attemptKey";
 import { getDinerSession } from "../utils/dinerSession";
+import { formatRupiah } from "../lib/format";
 
 const PaymentPage: React.FC = () => {
   const navigate = useNavigate();
@@ -170,7 +171,7 @@ const PaymentPage: React.FC = () => {
               <div className="flex justify-between items-center">
                 <span className="text-muted-foreground text-sm">Diskon</span>
                 <span className="font-medium text-success ">
-                  −Rp{(confirmedOrder.discount ?? 0).toLocaleString()}
+                  −{formatRupiah(confirmedOrder.discount ?? 0)}
                 </span>
               </div>
             )}
@@ -180,7 +181,7 @@ const PaymentPage: React.FC = () => {
                   Total Tagihan
                 </span>
                 <span className="font-bold text-foreground">
-                  Rp{confirmedOrder.total.toLocaleString()}
+                  {formatRupiah(confirmedOrder.total)}
                 </span>
               </div>
             )}
@@ -547,14 +548,14 @@ const PaymentPage: React.FC = () => {
           <div className="flex justify-between text-sm">
             <span className="text-muted-foreground">Subtotal</span>
             <span className="text-foreground/80">
-              Rp{subtotalValue.toLocaleString()}
+              {formatRupiah(subtotalValue)}
             </span>
           </div>
           {discountLines.map((line) => (
             <div key={line.campaignId} className="flex justify-between text-sm">
               <span className="text-success ">{line.name}</span>
               <span className="text-success ">
-                −Rp{line.amount.toLocaleString()}
+                −{formatRupiah(line.amount)}
               </span>
             </div>
           ))}
@@ -563,7 +564,7 @@ const PaymentPage: React.FC = () => {
               Pajak ({taxReady ? `${Math.round(config.taxRate * 100)}%` : "…"})
             </span>
             <span className="text-foreground/80">
-              {taxReady ? `Rp${tax.toLocaleString()}` : "…"}
+              {taxReady ? formatRupiah(tax) : "…"}
             </span>
           </div>
           {/* DR-17: QR service charge is not applicable when the quote
@@ -579,7 +580,7 @@ const PaymentPage: React.FC = () => {
                 )
               </span>
               <span className="text-foreground/80">
-                {taxReady ? `Rp${serviceCharge.toLocaleString()}` : "…"}
+                {taxReady ? formatRupiah(serviceCharge) : "…"}
               </span>
             </div>
           )}
@@ -587,7 +588,7 @@ const PaymentPage: React.FC = () => {
         <div className="flex justify-between font-bold text-lg pt-2 border-t border-border">
           <span className="text-foreground">Total</span>
           <span className="text-primary">
-            {taxReady ? `Rp${total.toLocaleString()}` : "…"}
+            {taxReady ? formatRupiah(total) : "…"}
           </span>
         </div>
         {quoteUnavailable && (
@@ -672,7 +673,7 @@ const PaymentPage: React.FC = () => {
             // DR-04: this CTA places an unpaid order — settlement (and any
             // payment) happens at the cashier. The label must never imply
             // the diner has paid.
-            `Buat Pesanan — Rp${total.toLocaleString()}`
+            `Buat Pesanan — ${formatRupiah(total)}`
           ) : configLoading ? (
             "Memuat…"
           ) : (

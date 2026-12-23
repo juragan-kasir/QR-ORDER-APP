@@ -4,6 +4,8 @@ import CallWaiterButton from "../components/CallWaiterButton";
 import { Headphones, RefreshCw } from "lucide-react";
 import { useSettingsStore } from "../store/useSettingsStore";
 import { useSearchParams } from "react-router-dom";
+import { formatDateTime } from "../lib/format";
+import { DEVICE_TIMEZONE } from "../lib/deviceTimezone";
 
 const statusStyle: Record<string, { badge: string; label: string }> = {
   Pending: {
@@ -171,7 +173,7 @@ const WaiterPage: React.FC = () => {
                         {req.type}
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        {new Date(req.createdAt).toLocaleString("id-ID")}
+                        {formatDateTime(req.createdAt, DEVICE_TIMEZONE)}
                       </p>
                     </div>
                   </div>

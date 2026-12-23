@@ -9,6 +9,7 @@ import Skeleton from "../components/Skeleton";
 import BundleBadge from "../components/BundleBadge";
 import { bundleToCartProduct } from "../utils/bundleToProduct";
 import { getDinerSession } from "../utils/dinerSession";
+import { formatRupiah } from "../lib/format";
 
 const STATUS_FILTERS: { id: string; label: string }[] = [
   { id: "all", label: "Semua" },
@@ -274,14 +275,14 @@ const OrderHistoryPage: React.FC = () => {
                         {item.bundleId && <BundleBadge />}
                       </span>
                       <span className="font-medium text-foreground shrink-0">
-                        Rp{item.totalPrice.toLocaleString()}
+                        {formatRupiah(item.totalPrice)}
                       </span>
                     </div>
                   ))}
                   <div className="border-t border-border pt-3 flex justify-between font-bold">
                     <span className="text-foreground">Total</span>
                     <span className="text-primary">
-                      Rp{order.total.toLocaleString()}
+                      {formatRupiah(order.total)}
                     </span>
                   </div>
                 </div>

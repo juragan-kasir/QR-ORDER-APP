@@ -1,5 +1,6 @@
 import React from 'react';
 import type { PaymentMethod } from '../types';
+import { formatRupiah } from "../lib/format";
 
 interface PaymentMethodsProps {
   selectedMethod: PaymentMethod;
@@ -81,7 +82,7 @@ const PaymentMethods: React.FC<PaymentMethodsProps> = ({
                   unverified total — withhold it until the tax quote is
                   valid, exactly like the main checkout total. Whole rupiah
                   only — never render fractional sen. */}
-              {total === null ? "…" : `Rp${Math.round(total / splitCount).toLocaleString()}`}
+              {total === null ? "…" : formatRupiah(Math.round(total / splitCount))}
             </span>
           </div>
         </div>

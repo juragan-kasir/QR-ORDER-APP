@@ -110,8 +110,8 @@ describe("PaymentPage — QR tax quote (DR-17)", () => {
     // 20000 + 11% = 22200; the quote endpoint (not store rows) was consulted.
     const pay = await payButton();
     await waitFor(() => expect(pay).toBeEnabled());
-    // jsdom formats with en-US grouping: 20000 + 11% = Rp22,200.
-    expect(pay.textContent).toContain("22,200");
+    // 20000 + 11% = Rp 22.200.
+    expect(pay.textContent).toContain("Rp 22.200");
     expect(quoteCalls()).toHaveLength(1);
     expect(quoteCalls()[0][1]).toMatchObject({
       params: { store: "t1", channel: "qr" },
@@ -255,13 +255,13 @@ describe("PaymentPage — split-bill tax readiness (DR-17 F1)", () => {
     await waitFor(() => expect(quoteCalls()).toHaveLength(1));
     await selectSplitBill();
     // 20000 / 2 with no verified tax basis must never appear as final.
-    expect(within(splitAmountBox()).queryByText(/Rp[\d.,]+/)).toBeNull();
+    expect(within(splitAmountBox()).queryByText(/Rp\s?[\d.,]+/)).toBeNull();
     resolveQuote({
       data: { message: "ok", data: { rate: 11, serviceChargeRate: null } },
     });
     // 22200 / 2 once the quote is valid.
     await waitFor(() =>
-      expect(within(splitAmountBox()).queryByText("Rp11,100")).toBeTruthy(),
+      expect(within(splitAmountBox()).queryByText("Rp 11.100")).toBeTruthy(),
     );
   });
 
@@ -271,7 +271,7 @@ describe("PaymentPage — split-bill tax readiness (DR-17 F1)", () => {
     renderPage("s2");
     expect(await screen.findByText(/konfigurasi pajak.*belum lengkap/i)).toBeTruthy();
     await selectSplitBill();
-    expect(within(splitAmountBox()).queryByText(/Rp[\d.,]+/)).toBeNull();
+    expect(within(splitAmountBox()).queryByText(/Rp\s?[\d.,]+/)).toBeNull();
     expect(mockedCreate).not.toHaveBeenCalled();
   });
 
@@ -282,7 +282,7 @@ describe("PaymentPage — split-bill tax readiness (DR-17 F1)", () => {
     await selectSplitBill();
     // (20000 + 11%) / 2 with the backend-resolved rate.
     await waitFor(() =>
-      expect(within(splitAmountBox()).queryByText("Rp11,100")).toBeTruthy(),
+      expect(within(splitAmountBox()).queryByText("Rp 11.100")).toBeTruthy(),
     );
   });
 });
