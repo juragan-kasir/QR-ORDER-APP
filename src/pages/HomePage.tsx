@@ -9,10 +9,11 @@ import { bareTableDesignator } from "../utils/tableDisplay";
 import SearchBar from "../components/SearchBar";
 import MenuCard from "../components/MenuCard";
 import BundleCard from "../components/BundleCard";
+import StoreClosedNotice from "../components/StoreClosedNotice";
 import PromoBanner from "../components/PromoBanner";
 import CategoryIcon from "../components/CategoryIcon";
 import Skeleton from "../components/Skeleton";
-import { Clock, QrCode, RefreshCw, Store, UtensilsCrossed, WifiOff } from "lucide-react";
+import { QrCode, RefreshCw, Store, UtensilsCrossed, WifiOff } from "lucide-react";
 import type { Category } from "../types";
 
 const HomePage: React.FC = () => {
@@ -30,7 +31,7 @@ const HomePage: React.FC = () => {
   const { products, categories, loading, error, errorKind, refetch } = useProducts(store);
   const { bundles } = useBundles(store);
   const { promos } = usePromos(store);
-  const { config, error: storeConfigError } = useStoreConfig(store);
+  const { config, error: storeConfigError, refetch: recheckStore } = useStoreConfig(store);
 
   const filteredProducts = products.filter((product) => {
     const matchesSearch =
@@ -159,18 +160,7 @@ const HomePage: React.FC = () => {
         </div>
       )}
 
-      {config.storeIsOpen === false && (
-        <div
-          role="status"
-          className="bg-warning/10 text-warning text-sm px-4 py-3 rounded-2xl font-medium flex items-start gap-2"
-        >
-          <Clock size={16} className="mt-0.5 shrink-0" />
-          <span>
-            Outlet sedang tutup. Kamu tetap bisa melihat menu, tetapi pesanan
-            baru belum dapat dibuat.
-          </span>
-        </div>
-      )}
+      <StoreClosedNotice config={config} onRecheck={recheckStore} />
 
       {promos.length > 0 && <PromoBanner promos={promos} />}
 

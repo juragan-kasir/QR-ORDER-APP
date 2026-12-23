@@ -183,7 +183,9 @@ export async function fetchStoreConfig(storeId: string): Promise<StoreConfig> {
     // non-ok results here instead: a retry (hook refetch, "Coba lagi",
     // or remount) must issue a fresh quote request, and a stale
     // non-ok entry must never pin a store to a broken state.
-    if (result.status !== "ok" && storeConfigCache.get(storeId) === pending) {
+    // FL-09: a closed outlet is not cached either, or the diner would stay
+    // blocked after it opens.
+    if ((result.status !== "ok" || result.storeIsOpen === false) && storeConfigCache.get(storeId) === pending) {
       storeConfigCache.delete(storeId);
     }
     return result;

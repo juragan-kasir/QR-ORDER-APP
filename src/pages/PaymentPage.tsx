@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useCartStore } from "../store/useCartStore";
 import { useOrderStore } from "../store/useOrderStore";
 import { useCheckoutStore } from "../store/useCheckoutStore";
+import StoreClosedNotice from "../components/StoreClosedNotice";
 import { useStoreConfig } from "../hooks/useStoreConfig";
 import { usePromos } from "../hooks/usePromos";
 import { useCustomerQuote } from "../hooks/useCustomerQuote";
@@ -27,6 +28,7 @@ import { useTableLabel } from "../hooks/useTableLabel";
 import { cartSignature, getAttemptKey, clearAttemptKey } from "../utils/attemptKey";
 import { getDinerSession } from "../utils/dinerSession";
 import { formatRupiah } from "../lib/format";
+import { nextOpenLabel } from "../utils/storeHours";
 
 const PaymentPage: React.FC = () => {
   const navigate = useNavigate();
@@ -340,6 +342,14 @@ const PaymentPage: React.FC = () => {
         );
         return false;
       }
+      // FL-09: the outlet closed while the diner was ordering. The cart stays.
+      if (err instanceof ApiError && err.code === "STORE_CLOSED") {
+        const opens = nextOpenLabel((err.data as { nextOpenAt?: string | null } | undefined)?.nextOpenAt);
+        setPaymentError(
+          `Outlet baru saja tutup${opens ? `, buka lagi ${opens}` : ""}. Pesananmu belum dibuat, isi keranjang tetap tersimpan.`,
+        );
+        return false;
+      }
       // DR-09: a table-occupied refusal must explain the one-open-order
       // rule, never surface an opaque backend error.
       if (
@@ -374,6 +384,7 @@ const PaymentPage: React.FC = () => {
     // match what the backend would charge — refuse to submit. The cart and
     // checkout data are untouched, so nothing is lost.
     if (!taxReady) return;
+    if (config.storeIsOpen === false) return;
     if (orderAlreadyRecorded) return;
     if (submitAttemptedRef.current) return;
     submitAttemptedRef.current = true;
@@ -491,6 +502,8 @@ const PaymentPage: React.FC = () => {
           </button>
         </div>
       )}
+
+      <StoreClosedNotice config={config} onRecheck={refetchConfig} />
 
       {paymentError && (
         <div className="bg-destructive/10  border border-destructive/30  rounded-2xl p-4">
@@ -646,7 +659,7 @@ const PaymentPage: React.FC = () => {
       <div className="fixed inset-x-0 bottom-[64px] z-40 bg-secondary/95 backdrop-blur-lg border-t border-border px-4 py-3 md:static md:inset-auto md:z-auto md:bg-transparent md:dark:bg-transparent md:backdrop-blur-none md:border-0 md:px-0 md:py-0">
         <button
           onClick={handlePayment}
-          disabled={processing || !taxReady || orderAlreadyRecorded}
+          disabled={processing || !taxReady || orderAlreadyRecorded || config.storeIsOpen === false}
           className="w-full bg-primary text-white py-4 rounded-2xl font-bold tap-scale disabled:opacity-50 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-shadow"
         >
           {processing ? (

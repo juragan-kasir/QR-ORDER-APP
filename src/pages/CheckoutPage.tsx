@@ -5,6 +5,7 @@ import CartSummary from "../components/CartSummary";
 import BundleBadge from "../components/BundleBadge";
 import { ChevronLeft, ShoppingCart } from "lucide-react";
 import { useCheckoutStore } from "../store/useCheckoutStore";
+import StoreClosedNotice from "../components/StoreClosedNotice";
 import { useStoreConfig } from "../hooks/useStoreConfig";
 import { useTableLabel } from "../hooks/useTableLabel";
 import { bareTableDesignator } from "../utils/tableDisplay";
@@ -20,7 +21,7 @@ const CheckoutPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const { setCheckoutData } = useCheckoutStore();
   const store = searchParams.get("store");
-  const { config, error: configError } = useStoreConfig(store);
+  const { config, error: configError, refetch: recheckStore } = useStoreConfig(store);
 
   const href = (path: string) => {
     const sep = path.includes("?") ? "&" : "?";
@@ -157,6 +158,8 @@ const CheckoutPage: React.FC = () => {
         ))}
       </div>
 
+      <StoreClosedNotice config={config} onRecheck={recheckStore} />
+
       {/* Fixed on mobile so the primary action stays reachable without
           scrolling past the item list; bottom-[64px] clears the fixed
           mobile bottom nav (Layout.tsx), which sits below it. Reverts to a
@@ -168,10 +171,10 @@ const CheckoutPage: React.FC = () => {
             avoids a dead-end trip through the flow. */}
         <button
           onClick={handleSubmit}
-          disabled={!!configError}
+          disabled={!!configError || config.storeIsOpen === false}
           className="w-full bg-primary text-white py-4 rounded-2xl font-bold tap-scale disabled:opacity-50 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-shadow"
         >
-          Lanjut ke Pembayaran
+          {config.storeIsOpen === false ? "Outlet sedang tutup" : "Lanjut ke Pembayaran"}
         </button>
       </div>
     </div>
