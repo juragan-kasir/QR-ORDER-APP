@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useCartStore } from "../store/useCartStore";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Trash2, ShoppingBag } from "lucide-react";
+import StoreClosedNotice from "../components/StoreClosedNotice";
 import CartSummary from "../components/CartSummary";
 import BundleBadge from "../components/BundleBadge";
 import ProductImageFallback from "../components/ProductImageFallback";
@@ -19,7 +20,7 @@ const CartPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const table = searchParams.get("table");
   const store = searchParams.get("store");
-  const { config } = useStoreConfig(store);
+  const { config, refetch: recheckStore } = useStoreConfig(store);
   const { label: tableLabel, loading: tableLabelLoading } = useTableLabel(store, table);
   const displayTable =
     bareTableDesignator(tableLabel) ?? (tableLabelLoading ? null : "-");
@@ -240,6 +241,8 @@ const CartPage: React.FC = () => {
 
       <CartSummary />
 
+      {!activeRound && <StoreClosedNotice config={config} onRecheck={recheckStore} />}
+
       {/* Fixed on mobile so the primary action stays reachable without
           scrolling through the whole cart; bottom-[64px] clears the fixed
           mobile bottom nav (Layout.tsx), which sits below it. Reverts to a
@@ -251,9 +254,10 @@ const CartPage: React.FC = () => {
         ) : (
           <button
             onClick={() => navigate(href("/checkout"))}
-            className="w-full bg-primary text-white py-4 rounded-2xl font-bold tap-scale shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-shadow"
+            disabled={config.storeIsOpen === false}
+            className="w-full bg-primary text-white py-4 rounded-2xl font-bold tap-scale disabled:opacity-50 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-shadow"
           >
-            Lanjut ke Checkout
+            {config.storeIsOpen === false ? "Outlet sedang tutup" : "Lanjut ke Checkout"}
           </button>
         )}
       </div>
