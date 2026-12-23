@@ -2,6 +2,7 @@ import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useCartStore } from '../store/useCartStore';
 import { useStoreConfig } from '../hooks/useStoreConfig';
+import { formatRupiah } from "../lib/format";
 
 interface CartSummaryProps {
   showDetails?: boolean;
@@ -32,7 +33,7 @@ const CartSummary: React.FC<CartSummaryProps> = ({ showDetails = true }) => {
         <>
           <div className="flex justify-between text-sm">
             <span className="text-muted-foreground">Subtotal</span>
-            <span className="text-foreground/80">Rp{base.toLocaleString()}</span>
+            <span className="text-foreground/80">{formatRupiah(base)}</span>
           </div>
           {configError ? (
             <div className="space-y-2 rounded-2xl bg-warning/10  border border-warning/30  p-3">
@@ -54,7 +55,7 @@ const CartSummary: React.FC<CartSummaryProps> = ({ showDetails = true }) => {
                   Pajak ({taxReady ? `${Math.round(config.taxRate * 100)}%` : "…"})
                 </span>
                 <span className="text-foreground/80">
-                  {taxReady ? `Rp${tax.toLocaleString()}` : "…"}
+                  {taxReady ? formatRupiah(tax) : "…"}
                 </span>
               </div>
               {/* DR-17: hidden when the QR quote marks service charge not
@@ -69,14 +70,14 @@ const CartSummary: React.FC<CartSummaryProps> = ({ showDetails = true }) => {
                     )
                   </span>
                   <span className="text-foreground/80">
-                    {taxReady ? `Rp${serviceCharge.toLocaleString()}` : "…"}
+                    {taxReady ? formatRupiah(serviceCharge) : "…"}
                   </span>
                 </div>
               )}
               <div className="border-t border-border pt-3 flex justify-between font-bold text-lg">
                 <span className="text-foreground">Total</span>
                 <span className="text-primary">
-                  {taxReady ? `Rp${total.toLocaleString()}` : "…"}
+                  {taxReady ? formatRupiah(total) : "…"}
                 </span>
               </div>
             </>
@@ -89,7 +90,7 @@ const CartSummary: React.FC<CartSummaryProps> = ({ showDetails = true }) => {
           <span className="text-primary">
             {/* DR-17 (N1): same rule as the detailed view — no zero-tax
                 total while the quote is idle/loading/missing/error. */}
-            {taxReady ? `Rp${total.toLocaleString()}` : "…"}
+            {taxReady ? formatRupiah(total) : "…"}
           </span>
         </div>
       )}

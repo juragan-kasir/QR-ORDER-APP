@@ -24,6 +24,7 @@ import {
   PRODUCT_IMAGE_WIDTH_SMALL,
   PRODUCT_IMAGE_WIDTH_LARGE,
 } from "../utils/cloudinaryImage";
+import { formatRupiah } from "../lib/format";
 
 const ProductDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -488,17 +489,17 @@ const ProductDetailPage: React.FC = () => {
               Harga
             </span>
             <span className="font-bold text-2xl text-primary">
-              Rp{finalPrice.toLocaleString()}
+              {formatRupiah(finalPrice)}
             </span>
           </div>
           {addOnTotal > 0 && (
             <div className="text-xs text-muted-foreground">
-              (+ Rp{addOnTotal.toLocaleString()} topping)
+              (+ {formatRupiah(addOnTotal)} topping)
             </div>
           )}
           {optionGroupsTotal > 0 && (
             <div className="text-xs text-muted-foreground">
-              (+ Rp{optionGroupsTotal.toLocaleString()} opsi)
+              (+ {formatRupiah(optionGroupsTotal)} opsi)
             </div>
           )}
           <button

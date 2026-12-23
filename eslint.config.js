@@ -26,4 +26,22 @@ export default defineConfig([
       'react-hooks/purity': 'warn',
     },
   },
+  {
+    // UI-D4 (POS-APP design/ui-kit/eslint/ban-format.js): one format layer.
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/lib/format.ts', 'src/**/*.test.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "CallExpression[callee.property.name='toLocaleString'][arguments.length=0]",
+          message: 'Pakai lib/format; toLocaleString() tanpa argumen ikut bahasa HP ("Rp25,000").',
+        },
+        {
+          selector: 'TemplateElement[value.raw=/Rp\\s?$/], JSXText[value=/Rp\\s*$/]',
+          message: 'Pakai formatRupiah() dari lib/format.',
+        },
+      ],
+    },
+  },
 ])

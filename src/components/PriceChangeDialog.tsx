@@ -1,4 +1,5 @@
 import React from "react";
+import { formatRupiah } from "../lib/format";
 
 export interface PriceChangeLine {
   name: string;
@@ -62,10 +63,10 @@ const PriceChangeDialog: React.FC<PriceChangeDialogProps> = ({
               </div>
               <div className="text-right shrink-0">
                 <p className="text-xs text-muted-foreground line-through">
-                  Rp{change.expectedPrice.toLocaleString()}
+                  {formatRupiah(change.expectedPrice)}
                 </p>
                 <p className="font-bold text-sm text-primary">
-                  Rp{change.currentPrice.toLocaleString()}
+                  {formatRupiah(change.currentPrice)}
                 </p>
               </div>
             </li>

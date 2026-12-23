@@ -8,6 +8,7 @@ import { resolveDisplayPrice } from "../utils/resolveDisplayPrice";
 import { useDialogA11y } from "../hooks/useDialogA11y";
 import ProductImageFallback from "./ProductImageFallback";
 import { transformCloudinaryImage, PRODUCT_IMAGE_WIDTH_SMALL } from "../utils/cloudinaryImage";
+import { formatRupiah } from "../lib/format";
 
 interface ProductQuickPreviewProps {
   product: Product;
@@ -250,7 +251,7 @@ const ProductQuickPreview: React.FC<ProductQuickPreviewProps> = ({
                       >
                         {choice.name}
                         {choice.price > 0 && (
-                          <span className="opacity-70"> +Rp{choice.price.toLocaleString()}</span>
+                          <span className="opacity-70"> +{formatRupiah(choice.price)}</span>
                         )}
                       </span>
                     ))}
@@ -271,7 +272,7 @@ const ProductQuickPreview: React.FC<ProductQuickPreviewProps> = ({
                       >
                         {a.name}{" "}
                         <span className="opacity-70">
-                          +Rp{a.price.toLocaleString()}
+                          +{formatRupiah(a.price)}
                         </span>
                       </span>
                     ))}
@@ -285,7 +286,7 @@ const ProductQuickPreview: React.FC<ProductQuickPreviewProps> = ({
                     {needsCustomization ? "Mulai dari" : "Harga"}
                   </p>
                   <span className="font-bold text-2xl text-primary">
-                    Rp{resolveDisplayPrice(product).toLocaleString()}
+                    {formatRupiah(resolveDisplayPrice(product))}
                   </span>
                 </div>
                 {!outOfStock ? (

@@ -7,6 +7,7 @@ import type { Bundle } from "../types";
 import { bundleToCartProduct } from "../utils/bundleToProduct";
 import { useDialogA11y } from "../hooks/useDialogA11y";
 import ProductImageFallback from "./ProductImageFallback";
+import { formatRupiah } from "../lib/format";
 
 interface BundleCardProps {
   bundle: Bundle;
@@ -54,7 +55,7 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
           </span>
           {bundle.discountAmount > 0 && (
             <span className="absolute top-3 right-3 bg-destructive text-destructive-foreground text-xs font-bold px-3 py-1 rounded-full shadow-sm">
-              Hemat Rp{bundle.discountAmount.toLocaleString()}
+              Hemat {formatRupiah(bundle.discountAmount)}
             </span>
           )}
           {!bundle.isAvailable && (
@@ -85,7 +86,7 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
                   {item.productName} x{item.quantity}
                 </span>
                 <span>
-                  Rp{item.unitPrice.toLocaleString()}
+                  {formatRupiah(item.unitPrice)}
                 </span>
               </div>
             ))}
@@ -94,11 +95,11 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
           <div className="flex items-center justify-between pt-1">
             <div className="flex items-center gap-2">
               <span className="font-bold text-primary text-lg">
-                Rp{bundle.bundlePrice.toLocaleString()}
+                {formatRupiah(bundle.bundlePrice)}
               </span>
               {bundle.originalPrice > bundle.bundlePrice && (
                 <span className="text-xs text-muted-foreground line-through">
-                  Rp{bundle.originalPrice.toLocaleString()}
+                  {formatRupiah(bundle.originalPrice)}
                 </span>
               )}
             </div>
@@ -218,7 +219,7 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
                               </div>
                             </div>
                             <span className="font-bold text-sm text-foreground">
-                              Rp{item.unitPrice.toLocaleString()}
+                              {formatRupiah(item.unitPrice)}
                             </span>
                           </div>
                         ))}
@@ -232,11 +233,11 @@ const BundleCard: React.FC<BundleCardProps> = ({ bundle }) => {
                         </p>
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-2xl text-primary">
-                            Rp{bundle.bundlePrice.toLocaleString()}
+                            {formatRupiah(bundle.bundlePrice)}
                           </span>
                           {bundle.originalPrice > bundle.bundlePrice && (
                             <span className="text-xs text-muted-foreground line-through">
-                              Rp{bundle.originalPrice.toLocaleString()}
+                              {formatRupiah(bundle.originalPrice)}
                             </span>
                           )}
                         </div>

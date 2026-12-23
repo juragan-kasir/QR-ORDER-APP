@@ -11,6 +11,7 @@ import { bareTableDesignator } from "../utils/tableDisplay";
 import LengthCounter from "../components/LengthCounter";
 import { FIELD_LIMITS, limitBorder } from "../utils/fieldLimits";
 import { readRememberedName, rememberName } from "../utils/rememberedName";
+import { formatRupiah } from "../lib/format";
 
 const CheckoutPage: React.FC = () => {
   const nameCounterId = useId();
@@ -150,7 +151,7 @@ const CheckoutPage: React.FC = () => {
               {item.bundleId && <BundleBadge />}
             </span>
             <span className="font-medium text-foreground shrink-0">
-              Rp{item.totalPrice.toLocaleString()}
+              {formatRupiah(item.totalPrice)}
             </span>
           </div>
         ))}

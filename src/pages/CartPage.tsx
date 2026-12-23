@@ -11,6 +11,7 @@ import { useTableLabel } from "../hooks/useTableLabel";
 import { bareTableDesignator } from "../utils/tableDisplay";
 import { useOrderStore } from "../store/useOrderStore";
 import AddRoundCta from "../components/AddRoundCta";
+import { formatRupiah } from "../lib/format";
 
 const CartPage: React.FC = () => {
   const { items, removeItem, updateQuantity, clearCart } = useCartStore();
@@ -204,7 +205,7 @@ const CartPage: React.FC = () => {
                 </p>
               )}
               <p className="text-sm font-medium text-primary mt-0.5">
-                Rp{item.price.toLocaleString()}
+                {formatRupiah(item.price)}
               </p>
             </div>
             <div className="flex items-center gap-1.5">

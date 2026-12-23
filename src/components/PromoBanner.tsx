@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import type { PromoCampaign } from "../types";
+import { formatRupiah } from "../lib/format";
 
 interface PromoBannerProps {
   promos: PromoCampaign[];
@@ -11,12 +12,12 @@ const AUTO_SCROLL_MS = 4000;
 function formatDiscountText(promo: PromoCampaign): string {
   if (promo.discountType === "percentage") {
     const max = promo.maxDiscount
-      ? ` (maks. Rp${promo.maxDiscount.toLocaleString("id-ID")})`
+      ? ` (maks. ${formatRupiah(promo.maxDiscount)})`
       : "";
     return `Diskon ${promo.discountValue}%${max}`;
   }
   if (promo.discountType === "fixed") {
-    return `Diskon Rp${promo.discountValue.toLocaleString("id-ID")}`;
+    return `Diskon ${formatRupiah(promo.discountValue)}`;
   }
   if (promo.discountType === "free_item") {
     return "Beli Gratis Item";
@@ -105,7 +106,7 @@ const PromoBanner: React.FC<PromoBannerProps> = ({ promos, className = "" }) => 
             </p>
             {promo.minPurchase > 0 && (
               <p className="text-white/70 text-xs">
-                Min. belanja Rp{promo.minPurchase.toLocaleString("id-ID")}
+                Min. belanja {formatRupiah(promo.minPurchase)}
               </p>
             )}
           </div>

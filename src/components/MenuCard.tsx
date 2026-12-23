@@ -8,6 +8,7 @@ import ProductImageFallback from './ProductImageFallback';
 import { hasCustomizationOptions } from '../utils/productCustomization';
 import { resolveDisplayPrice } from '../utils/resolveDisplayPrice';
 import { transformCloudinaryImage, PRODUCT_IMAGE_WIDTH_SMALL } from '../utils/cloudinaryImage';
+import { formatRupiah } from "../lib/format";
 
 interface MenuCardProps {
   product: Product;
@@ -127,7 +128,7 @@ const MenuCard: React.FC<MenuCardProps> = ({ product }) => {
         )}
         <div className="flex items-center justify-between pt-1">
           <span className="font-bold text-primary text-lg">
-            Rp{resolveDisplayPrice(product).toLocaleString()}
+            {formatRupiah(resolveDisplayPrice(product))}
           </span>
           {product.stock > 0 ? (
             <button

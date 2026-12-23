@@ -54,11 +54,11 @@ function renderPage(product: Product) {
 describe("ProductDetailPage — outlet price display (DR-11)", () => {
   test("total starts from the effective price", () => {
     renderPage({ ...baseProduct, price: 20000, effectivePrice: 25000 });
-    expect(screen.getByText(/Rp25[.,]000/)).toBeInTheDocument();
+    expect(screen.getByText(/Rp 25\.000/)).toBeInTheDocument();
   });
 
   test("a zero effective price is preserved", () => {
     renderPage({ ...baseProduct, price: 20000, effectivePrice: 0 });
-    expect(screen.getByText("Rp0")).toBeInTheDocument();
+    expect(screen.getByText("Rp 0")).toBeInTheDocument();
   });
 });

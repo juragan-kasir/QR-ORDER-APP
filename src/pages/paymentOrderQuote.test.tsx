@@ -95,7 +95,7 @@ describe("PaymentPage — backend order quote", () => {
     expect(await screen.findByText("Diskon Jumat 10%")).toBeTruthy();
     const pay = await payButton();
     // 100,000 − 10,000 + 11 % of 90,000 = 99,900 (not 111,000)
-    await waitFor(() => expect(pay.textContent).toContain("99,900"));
+    await waitFor(() => expect(pay.textContent).toContain("Rp 99.900"));
     expect(pay).toBeEnabled();
     expect(mockedPost).toHaveBeenCalledWith("/order/customer-quote", {
       store: 1,
@@ -109,7 +109,7 @@ describe("PaymentPage — backend order quote", () => {
     renderPage();
     expect(await screen.findByText(/promo otomatis belum bisa dihitung/i)).toBeTruthy();
     const pay = await payButton();
-    await waitFor(() => expect(pay.textContent).toContain("111,000"));
+    await waitFor(() => expect(pay.textContent).toContain("Rp 111.000"));
     expect(screen.queryByText("Diskon Jumat 10%")).toBeNull();
   });
 
@@ -134,10 +134,10 @@ describe("PaymentPage — backend order quote", () => {
     seed();
     renderPage();
     const pay = await payButton();
-    await waitFor(() => expect(pay.textContent).toContain("99,900"));
+    await waitFor(() => expect(pay.textContent).toContain("Rp 99.900"));
     await userEvent.setup().click(pay);
     expect(await screen.findByText("Total Tagihan")).toBeTruthy();
-    expect(screen.getByText("Rp99,900")).toBeTruthy();
-    expect(screen.getByText("−Rp10,000")).toBeTruthy();
+    expect(screen.getByText("Rp 99.900")).toBeTruthy();
+    expect(screen.getByText("−Rp 10.000")).toBeTruthy();
   });
 });
