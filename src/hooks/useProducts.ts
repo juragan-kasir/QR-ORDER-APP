@@ -15,12 +15,15 @@ interface UseProductsResult {
   refetch: () => void;
 }
 
-// "closed": masa demo usaha habis (DR-33) atau modul QR dimatikan (DR-34).
+// "closed": masa demo usaha habis (DR-33), modul QR dimatikan (DR-34), atau
+// usahanya ditangguhkan (OUTLET_CLOSED).
+const CLOSED_CODES = ["DEMO_EXPIRED", "MODULE_DISABLED", "OUTLET_CLOSED"];
+
 export type MenuErrorKind = "not_found" | "network" | "closed" | "other";
 
 export const menuErrorKind = (err: unknown): MenuErrorKind => {
   if (err instanceof ApiError) {
-    if (err.status === 403 && (err.code === "DEMO_EXPIRED" || err.code === "MODULE_DISABLED")) return "closed";
+    if (err.status === 403 && CLOSED_CODES.includes(err.code ?? "")) return "closed";
     if (err.status === 404 || err.status === 400) return "not_found";
     if (err.status === 0) return "network";
   }
