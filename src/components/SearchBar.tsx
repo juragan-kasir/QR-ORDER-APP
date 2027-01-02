@@ -23,6 +23,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
+        aria-label={placeholder.replace(/\.+$/, "")}
         className="w-full pl-11 pr-4 py-3.5 bg-card rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 border border-border text-foreground placeholder:text-muted-foreground shadow-sm transition-colors"
       />
     </div>

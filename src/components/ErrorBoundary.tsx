@@ -61,7 +61,7 @@ class ErrorBoundary extends React.Component<
                 onClick={() => window.location.reload()}
                 className="bg-muted text-foreground/80 px-8 py-3 rounded-2xl font-bold"
               >
-                Refresh Halaman
+                Muat ulang halaman
               </button>
             </div>
           </div>

@@ -71,11 +71,11 @@ const CartPage: React.FC = () => {
     <div className="space-y-6 pb-40 md:pb-20">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-bold text-foreground">
-          Keranjang Anda
+          Keranjang kamu
         </h2>
         <button
           onClick={() => setShowClearConfirm(true)}
-          className="text-sm text-destructive font-medium hover:text-destructive px-3 py-1.5 rounded-full hover:bg-destructive/10  transition-colors"
+          className="text-sm text-destructive font-medium hover:text-destructive px-3 py-2.5 rounded-full hover:bg-destructive/10  transition-colors"
         >
           Kosongkan
         </button>
@@ -105,8 +105,8 @@ const CartPage: React.FC = () => {
               Kosongkan Keranjang?
             </h3>
             <p className="text-sm text-muted-foreground">
-              Semua item di keranjang akan dihapus. Tindakan ini bisa
-              dibatalkan sebelum kamu menekan "Ya, Hapus".
+              Semua menu di keranjang akan dihapus dan kamu perlu memilih lagi
+              dari awal.
             </p>
             <div className="flex gap-3 pt-2">
               <button
@@ -146,7 +146,7 @@ const CartPage: React.FC = () => {
         {items.map((item) => (
           <div
             key={item.id}
-            className="bg-card p-4 rounded-2xl flex items-center gap-4 border border-border shadow-sm"
+            className="bg-card p-4 rounded-2xl flex items-start gap-3 border border-border shadow-sm"
           >
             {item.image ? (
               <img
@@ -164,11 +164,20 @@ const CartPage: React.FC = () => {
               />
             )}
             <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-1.5 min-w-0">
-                <h4 className="font-bold truncate text-foreground">
-                  {item.name}
-                </h4>
-                {item.bundleId && <BundleBadge />}
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <h4 className="font-bold line-clamp-2 break-words text-foreground">
+                    {item.name}
+                  </h4>
+                  {item.bundleId && <BundleBadge />}
+                </div>
+                <button
+                  onClick={() => removeItem(item.id)}
+                  aria-label={`Hapus ${item.name}`}
+                  className="w-10 h-10 flex items-center justify-center rounded-full text-muted-foreground -mr-2 -mt-2 shrink-0 hover:text-destructive transition-colors"
+                >
+                  <Trash2 size={16} />
+                </button>
               </div>
               {item.bundleItems && item.bundleItems.length > 0 && (
                 <p className="text-xs text-muted-foreground truncate">
@@ -205,35 +214,30 @@ const CartPage: React.FC = () => {
                   "{item.customization.notes}"
                 </p>
               )}
-              <p className="text-sm font-medium text-primary mt-0.5">
-                {formatRupiah(item.price)}
-              </p>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <button
-                onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                aria-label="Kurangi jumlah"
-                className="w-10 h-10 rounded-full bg-muted flex items-center justify-center font-bold text-foreground/80 hover:bg-muted-foreground/10 transition-colors"
-              >
-                −
-              </button>
-              <span className="font-bold w-6 text-center text-foreground">
-                {item.quantity}
-              </span>
-              <button
-                onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                aria-label="Tambah jumlah"
-                className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold hover:bg-primary hover:text-white transition-colors"
-              >
-                +
-              </button>
-              <button
-                onClick={() => removeItem(item.id)}
-                aria-label="Hapus item"
-                className="w-10 h-10 flex items-center justify-center rounded-full text-muted-foreground/70 ml-2 hover:text-destructive transition-colors"
-              >
-                <Trash2 size={16} />
-              </button>
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                <p className="whitespace-nowrap font-bold text-primary">
+                  {formatRupiah(item.price)}
+                </p>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                    aria-label="Kurangi jumlah"
+                    className="w-10 h-10 rounded-full bg-muted flex items-center justify-center font-bold text-foreground/80 hover:bg-muted-foreground/10 transition-colors"
+                  >
+                    −
+                  </button>
+                  <span className="font-bold w-6 text-center text-foreground">
+                    {item.quantity}
+                  </span>
+                  <button
+                    onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                    aria-label="Tambah jumlah"
+                    className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold hover:bg-primary hover:text-white transition-colors"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         ))}

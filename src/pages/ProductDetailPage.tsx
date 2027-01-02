@@ -307,7 +307,7 @@ const ProductDetailPage: React.FC = () => {
   });
 
   return (
-    <div className="pb-20">
+    <div className="pb-36 md:pb-20">
       <div className="-mx-4 mb-6">
         <div className="relative overflow-hidden">
           <div
@@ -483,7 +483,8 @@ const ProductDetailPage: React.FC = () => {
           onNotesChange={setNotes}
         />
 
-        <div className="bg-card rounded-3xl p-6 space-y-4 border border-border shadow-sm">
+        {/* Di HP: menempel di atas menu bawah, supaya harga dan tombolnya selalu terlihat. */}
+        <div className="fixed inset-x-0 bottom-[64px] z-40 space-y-2 border-t border-border bg-card px-4 py-3 md:static md:z-auto md:space-y-4 md:rounded-3xl md:border md:p-6 md:shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-foreground/80 font-medium">
               Harga
@@ -505,7 +506,7 @@ const ProductDetailPage: React.FC = () => {
           <button
             onClick={handleAddToCart}
             disabled={product.stock <= 0}
-            className="w-full bg-primary text-white py-4 rounded-2xl font-bold tap-scale shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-shadow disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-primary text-white py-3.5 rounded-2xl font-bold tap-scale shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-shadow disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {product.stock > 0 ? "Tambah ke Keranjang" : "Stok Habis"}
           </button>

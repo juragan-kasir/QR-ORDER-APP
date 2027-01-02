@@ -1,5 +1,5 @@
-import React, { Suspense, useEffect } from 'react';
-import { Outlet, Link, useLocation, useSearchParams } from 'react-router-dom';
+import React, { Suspense, useEffect, useLayoutEffect } from 'react';
+import { Outlet, Link, useLocation, useNavigationType, useSearchParams } from 'react-router-dom';
 import { Home, ShoppingBag, ListOrdered, Headphones, User, QrCode } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
 import { useSettingsStore } from '../store/useSettingsStore';
@@ -99,6 +99,13 @@ const MissingParamsPage: React.FC = () => (
 
 const Layout: React.FC = () => {
   const [searchParams] = useSearchParams();
+  const { pathname } = useLocation();
+  const navigationType = useNavigationType();
+
+  // Halaman yang baru dibuka mulai dari atas. Tombol kembali (POP) tetap ke posisi semula.
+  useLayoutEffect(() => {
+    if (navigationType !== 'POP') window.scrollTo(0, 0);
+  }, [pathname, navigationType]);
   const totalItems = useCartStore((state) => state.totalItems());
   const setCartStoreId = useCartStore((state) => state.setStoreId);
   const { setTableNumber, setStoreId } = useSettingsStore();
