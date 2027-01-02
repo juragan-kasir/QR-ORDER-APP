@@ -132,6 +132,7 @@ const ProductQuickPreview: React.FC<ProductQuickPreviewProps> = ({
                   <button
                     key={`${src}-${i}`}
                     type="button"
+                    aria-label={`Lihat foto ${i + 1}`}
                     onClick={() => {
                       setActiveImage(i);
                     }}

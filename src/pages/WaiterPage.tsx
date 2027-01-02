@@ -100,9 +100,9 @@ const WaiterPage: React.FC = () => {
         </h2>
         <button
           onClick={() => setReloadKey((k) => k + 1)}
-          className="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-primary bg-primary/10 hover:bg-primary/20 transition-colors"
+          className="inline-flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold text-primary bg-primary/10 hover:bg-primary/20 transition-colors"
         >
-          <RefreshCw size={14} /> Refresh
+          <RefreshCw size={14} /> Muat ulang
         </button>
       </div>
 

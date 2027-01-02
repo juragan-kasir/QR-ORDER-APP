@@ -14,6 +14,8 @@
 
 @theme {
   --color-primary: #ff6b00;
+  /* Oranye merek terlalu pucat untuk tulisan (kontras 2,9). `text-primary` memakai warna ini (min. 4,6). */
+  --text-color-primary: #b54500;
   --color-primary-light: #ff9e5c;
   --color-secondary: #fff5ed;
   --color-accent: #ff4d00;
@@ -23,7 +25,7 @@
   --color-foreground: #2d2d2d;
   --color-card-foreground: #2d2d2d;
   --color-muted: #f3ece6;
-  --color-muted-foreground: #8a7f74;
+  --color-muted-foreground: #6b6158;
   --color-border: #ece3da;
   --color-primary-foreground: #ffffff;
   --color-accent-foreground: #ffffff;
@@ -53,6 +55,7 @@
 }
 
 .dark {
+  --text-color-primary: #ff9e5c;
   --color-secondary: #111827;
   --color-surface: #1f2937;
   --color-destructive: hsl(0 84% 72%);

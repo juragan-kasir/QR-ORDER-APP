@@ -112,7 +112,7 @@ const CheckoutPage: React.FC = () => {
           </div>
         </div>
         <div>
-          <label className="block text-sm font-medium text-foreground/80 mb-1.5">
+          <label htmlFor={`${nameCounterId}-input`} className="block text-sm font-medium text-foreground/80 mb-1.5">
             Nama Pelanggan
             <span className="text-muted-foreground">
               {" "}
@@ -120,7 +120,9 @@ const CheckoutPage: React.FC = () => {
             </span>
           </label>
           <input
+            id={`${nameCounterId}-input`}
             type="text"
+            autoComplete="name"
             value={customerName}
             onChange={(e) => setCustomerName(e.target.value)}
             placeholder="Nama kamu"
@@ -137,7 +139,7 @@ const CheckoutPage: React.FC = () => {
               only a table label for the staff. Staff attach a verified
               member at settlement instead. */}
           <p className="text-xs text-muted-foreground mt-1.5">
-            Nama hanya label pesanan, bukan member.
+            Supaya pelayan tahu pesanan ini punya siapa. Belum termasuk poin member.
           </p>
         </div>
       </div>

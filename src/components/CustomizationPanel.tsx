@@ -146,6 +146,7 @@ const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
           value={notes}
           onChange={(e) => onNotesChange(e.target.value)}
           placeholder="Contoh: tanpa bawang, es sedikit, dll."
+          aria-label="Catatan khusus"
           maxLength={FIELD_LIMITS.DESCRIPTION}
           aria-describedby={notesCounterId}
           className={`w-full p-4 border-2 ${limitBorder(notes, FIELD_LIMITS.DESCRIPTION, 'border-border focus:ring-primary/30 focus:border-primary')} rounded-2xl text-sm focus:outline-none focus:ring-2 resize-none bg-muted text-foreground placeholder:text-muted-foreground transition-colors`}

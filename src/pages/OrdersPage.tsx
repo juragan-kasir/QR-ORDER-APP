@@ -198,7 +198,8 @@ const OrdersPage: React.FC = () => {
         </h2>
         <button
           onClick={() => refetch()}
-          className="p-2 rounded-full bg-card border border-border text-muted-foreground hover:text-primary transition-colors"
+          aria-label="Muat ulang pesanan"
+          className="p-2.5 rounded-full bg-card border border-border text-muted-foreground hover:text-primary transition-colors"
         >
           <RefreshCw size={18} />
         </button>
